@@ -2,8 +2,9 @@
 import "@styles/tailwind.css";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { ui } from "@i18n/ui";
-import { defaultLocale, locales, type Locale } from "@i18n/locales";
+import { defaultLocale, type Locale } from "@i18n/locales";
 import ThemeToggle from "@components/ThemeToggle.astro";
+import LanguageToggle from "@components/LanguageToggle.astro";
 
 interface Props {
     title?: string;
@@ -18,12 +19,6 @@ const {
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 
 const t = ui[locale];
-
-const segments = Astro.url.pathname.split("/").filter(Boolean);
-const rest = (locales as readonly string[]).includes(segments[0])
-    ? segments.slice(1).join("/")
-    : segments.join("/");
-const restPath = rest ? `/${rest}` : "/";
 ---
 
 <!DOCTYPE html>
@@ -74,27 +69,9 @@ const restPath = rest ? `/${rest}` : "/";
             </nav>
             <div class="flex items-center gap-2">
                 <ThemeToggle />
-                {
-                    locales.map((loc) => (
-                        <a
-                            href={getRelativeLocaleUrl(loc, restPath)}
-                            data-set-locale={loc}
-                            aria-current={loc === locale ? "true" : undefined}
-                        >
-                            {loc.toUpperCase()}
-                        </a>
-                    ))
-                }
+                <LanguageToggle />
             </div>
         </header>
         <slot />
-        <script is:inline>
-            document.querySelectorAll("[data-set-locale]").forEach((link) => {
-                link.addEventListener("click", () => {
-                    const locale = link.getAttribute("data-set-locale");
-                    document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 180}; SameSite=Lax`;
-                });
-            });
-        </script>
     </body>
 </html>
