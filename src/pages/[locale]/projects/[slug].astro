@@ -1,7 +1,8 @@
 ---
-import RootLayout from "@/layouts/RootLayout.astro";
+import RootLayout from "@layouts/RootLayout.astro";
 import { getCollection, getEntries, render } from "astro:content";
-import { ui, type Locale } from "@/i18n/ui";
+import { ui } from "@i18n/ui";
+import type { Locale } from "@i18n/locales";
 
 export async function getStaticPaths() {
     const projects = await getCollection("projects");
@@ -23,7 +24,6 @@ const { Content } = await render(project);
 ---
 
 <RootLayout
-    locale={locale}
     title={project.data.name}
     description={project.data.description}
 />
