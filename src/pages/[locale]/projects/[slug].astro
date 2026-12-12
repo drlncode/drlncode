@@ -24,6 +24,6 @@ const { Content } = await render(project);
 ---
 
 <RootLayout
-    title={project.data.name}
+    title={t.pages.project.title(project.data.name)}
     description={project.data.description}
 />

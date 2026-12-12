@@ -17,4 +17,4 @@ const projects = await getCollection("projects", ({ id }) =>
 const featured = projects.filter((project) => project.data.featured);
 ---
 
-<RootLayout />
+<RootLayout title={t.pages.home.title} />
