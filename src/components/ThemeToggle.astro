@@ -2,76 +2,33 @@
 import DesktopIcon from "@components/icons/DesktopIcon.astro";
 import MoonIcon from "@components/icons/MoonIcon.astro";
 import SunIcon from "@components/icons/SunIcon.astro";
+import ThemeToggleButton from "@components/ThemeToggleButton.astro";
 import { defaultLocale, type Locale } from "@i18n/locales";
 import { ui } from "@i18n/ui";
 
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
 const t = ui[locale].layout.theme;
+
+const options = [
+    { value: "system", label: t.system, Icon: DesktopIcon },
+    { value: "light", label: t.light, Icon: SunIcon },
+    { value: "dark", label: t.dark, Icon: MoonIcon },
+] as const;
 ---
 
-<div class="toggle-group flex items-center gap-1" role="group" aria-label={t.label}>
-    <button
-        type="button"
-        data-theme-value="system"
-        aria-label={t.system}
-        aria-pressed="true"
-        class="theme-option"
-    >
-        <DesktopIcon size={19} />
-    </button>
-    <button
-        type="button"
-        data-theme-value="light"
-        aria-label={t.light}
-        aria-pressed="false"
-        class="theme-option"
-    >
-        <SunIcon size={19} />
-    </button>
-    <button
-        type="button"
-        data-theme-value="dark"
-        aria-label={t.dark}
-        aria-pressed="false"
-        class="theme-option"
-    >
-        <MoonIcon size={19} />
-    </button>
+<div
+    class="flex items-center gap-1 rounded-full border border-gray/70 bg-white/60 p-px dark:bg-black/60"
+    role="group"
+    aria-label={t.label}
+>
+    {
+        options.map(({ value, label, Icon }) => (
+            <ThemeToggleButton value={value} label={label} pressed={value === "system"}>
+                <Icon size={20} />
+            </ThemeToggleButton>
+        ))
+    }
 </div>
-
-<style>
-    .toggle-group {
-        border: 1px solid #d4d4d8;
-        border-radius: 0.5rem;
-        padding: 0.25rem;
-    }
-
-    :global(.dark) .toggle-group {
-        border-color: #3f3f46;
-    }
-
-    .theme-option {
-        border: 0;
-        background: transparent;
-        color: inherit;
-        border-radius: 0.25rem;
-        padding: 0.25rem;
-        cursor: pointer;
-    }
-
-    .theme-option[aria-pressed="true"] {
-        background: #e4e4e7;
-    }
-
-    :global(.dark) .theme-option[aria-pressed="true"] {
-        background: #27272a;
-    }
-
-    .theme-option:focus-visible {
-        outline: 2px solid #71717a;
-        outline-offset: 2px;
-    }
-</style>
 
 <script>
     const buttons = document.querySelectorAll("[data-theme-value]");
