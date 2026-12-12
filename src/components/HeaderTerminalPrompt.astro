@@ -1,0 +1,27 @@
+---
+import { defaultLocale, type Locale } from '@/i18n/locales';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
+const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const segments = Astro.url.pathname.split('/').filter(Boolean).slice(1);
+
+const allPaths = segments.map((segment, index) => {
+    const path = `/${segments.slice(0, index + 1).join('/')}`;
+    return {
+        segment,
+        path: getRelativeLocaleUrl(locale, path),
+    };
+});
+---
+<div class='flex items-center gap-1'>
+    <div>
+        <a href={getRelativeLocaleUrl(locale, '/')} class='text-gray-400'>drlncode@dev</a>
+        <span>:~$ </span>
+        {
+            allPaths.map(({ segment, path }) => (
+                <span>/<a href={path} class='text-gray-400'>{segment}</a></span>
+            ))
+        }
+    </div>
+    <div class='w-1.5 h-3.75 bg-gray-400 pulse-animation'></div>
+</div>

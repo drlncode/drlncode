@@ -1,10 +1,7 @@
 ---
 import "@styles/tailwind.css";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { ui } from "@i18n/ui";
+import Header from "@components/Header.astro";
 import { defaultLocale, type Locale } from "@i18n/locales";
-import ThemeToggle from "@components/ThemeToggle.astro";
-import LanguageToggle from "@components/LanguageToggle.astro";
 
 interface Props {
     title?: string;
@@ -12,13 +9,11 @@ interface Props {
 }
 
 const {
-    title = "drlncode | Portfolio",
+    title = "Portfolio",
     description = "Personal portfolio of drlncode",
 } = Astro.props;
 
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
-
-const t = ui[locale];
 ---
 
 <!DOCTYPE html>
@@ -62,16 +57,8 @@ const t = ui[locale];
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <title>{title}</title>
     </head>
-    <body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-        <header>
-            <nav>
-                <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.layout.nav.projects}</a>
-            </nav>
-            <div class="flex items-center gap-2">
-                <ThemeToggle />
-                <LanguageToggle />
-            </div>
-        </header>
+    <body class="bg-white text-black dark:bg-black dark:text-white">
+        <Header locale={locale} />
         <slot />
     </body>
 </html>
