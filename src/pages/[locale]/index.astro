@@ -1,0 +1,19 @@
+---
+import RootLayout from "@/layouts/RootLayout.astro";
+import { getCollection } from "astro:content";
+import { locales, ui, type Locale } from "@/i18n/ui";
+
+export function getStaticPaths() {
+    return locales.map((locale) => ({ params: { locale } }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = ui[locale];
+
+const projects = await getCollection("projects", ({ id }) =>
+    id.startsWith(`${locale}/`),
+);
+const featured = projects.filter((project) => project.data.featured);
+---
+
+<RootLayout locale={locale} />
