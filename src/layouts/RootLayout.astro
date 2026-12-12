@@ -36,8 +36,7 @@ const restPath = rest ? `/${rest}` : "/";
     <body>
         <header>
             <nav>
-                <a href={getRelativeLocaleUrl(locale, "/")}>{t.nav.home}</a>
-                <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.nav.projects}</a>
+                <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.layout.nav.projects}</a>
             </nav>
             <div>
                 {

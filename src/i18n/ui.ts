@@ -3,9 +3,18 @@ export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "es";
 
 const es = {
-    nav: {
-        home: "Inicio",
-        projects: "Proyectos",
+    layout: {
+        nav: {
+            about: "Sobre mí",
+            projects: "Proyectos",
+            contact: "Contacto",
+        },
+        footer: {
+            copyright: `© ${new Date().getFullYear()} drlncode. Todos los derechos reservados.`,
+        }
+    },
+    projects: {
+        title: "drlncode - Proyectos",
     },
     project: {
         highlights: "Logros técnicos",
@@ -16,9 +25,18 @@ const es = {
 export type UI = typeof es;
 
 const en: UI = {
-    nav: {
-        home: "Home",
-        projects: "Projects",
+    layout: {
+        nav: {
+            about: "About me",
+            projects: "Projects",
+            contact: "Contact",
+        },
+        footer: {
+            copyright: `© ${new Date().getFullYear()} drlncode. All rights reserved.`,
+        }
+    },
+    projects: {
+        title: "drlncode - Projects",
     },
     project: {
         highlights: "Technical highlights",
