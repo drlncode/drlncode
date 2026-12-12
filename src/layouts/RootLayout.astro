@@ -3,6 +3,7 @@ import "@styles/tailwind.css";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { ui } from "@i18n/ui";
 import { defaultLocale, locales, type Locale } from "@i18n/locales";
+import ThemeToggle from "@components/ThemeToggle.astro";
 
 interface Props {
     title?: string;
@@ -30,16 +31,49 @@ const restPath = rest ? `/${rest}` : "/";
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <script is:inline>
+            function applyTheme() {
+                const storedTheme = localStorage.getItem("theme");
+
+                const mode =
+                    storedTheme === "dark" || storedTheme === "light"
+                        ? storedTheme
+                        : "system";
+
+                const isDark =
+                    mode === "dark" ||
+                    (mode === "system" &&
+                        window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+                document.documentElement.dataset.themeMode = mode;
+                document.documentElement.classList.toggle("dark", isDark);
+            }
+
+            window.applyTheme = applyTheme;
+            applyTheme();
+
+            window
+                .matchMedia("(prefers-color-scheme: dark)")
+                .addEventListener("change", () => {
+                    const storedTheme = localStorage.getItem("theme");
+                    if (storedTheme !== "dark" && storedTheme !== "light") {
+                        applyTheme();
+                    }
+                });
+
+            document.addEventListener("astro:after-swap", applyTheme);
+        </script>
         <meta name="description" content={description} />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <title>{title}</title>
     </head>
-    <body>
+    <body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
         <header>
             <nav>
                 <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.layout.nav.projects}</a>
             </nav>
-            <div>
+            <div class="flex items-center gap-2">
+                <ThemeToggle />
                 {
                     locales.map((loc) => (
                         <a

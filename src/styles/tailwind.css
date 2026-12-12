@@ -29,7 +29,14 @@
     font-display: swap;
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+    color-scheme: light;
     font-family: var(--font-sans);
     font-weight: 400;
+}
+
+.dark {
+    color-scheme: dark;
 }

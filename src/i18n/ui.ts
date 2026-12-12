@@ -9,7 +9,13 @@ const es = {
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. Todos los derechos reservados.`,
-        }
+        },
+        theme: {
+            label: "Tema",
+            system: "Usar el tema del sistema",
+            light: "Usar el tema claro",
+            dark: "Usar el tema oscuro",
+        },
     },
     projects: {
         title: "drlncode - Proyectos",
@@ -31,7 +37,13 @@ const en: UI = {
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. All rights reserved.`,
-        }
+        },
+        theme: {
+            label: "Theme",
+            system: "Use system theme",
+            light: "Use light theme",
+            dark: "Use dark theme",
+        },
     },
     projects: {
         title: "drlncode - Projects",
