@@ -1,0 +1,58 @@
+[
+    {
+        "id": "typescript",
+        "name": "TypeScript",
+        "category": "language",
+        "icon": "ts-icon",
+        "url": "https://www.typescriptlang.org/"
+    },
+    {
+        "id": "react",
+        "name": "React",
+        "category": "library",
+        "icon": "react-icon",
+        "url": "https://reactjs.org/"
+    },
+    {
+        "id": "tailwindcss",
+        "name": "Tailwind CSS",
+        "category": "framework",
+        "icon": "tailwindcss-icon",
+        "url": "https://tailwindcss.com/"
+    },
+    {
+        "id": "astro",
+        "name": "Astro",
+        "category": "framework",
+        "icon": "astro-icon",
+        "url": "https://astro.build/"
+    },
+    {
+        "id": "nextjs",
+        "name": "Next.js",
+        "category": "framework",
+        "icon": "nextjs-icon",
+        "url": "https://nextjs.org/"
+    },
+    {
+        "id": "nodejs",
+        "name": "Node.js",
+        "category": "runtime",
+        "icon": "nodejs-icon",
+        "url": "https://nodejs.org/"
+    },
+    {
+        "id": "express",
+        "name": "Express",
+        "category": "framework",
+        "icon": "express-icon",
+        "url": "https://expressjs.com/"
+    },
+    {
+        "id": "mongodb",
+        "name": "MongoDB",
+        "category": "database",
+        "icon": "mongodb-icon",
+        "url": "https://www.mongodb.com/"
+    }
+]
