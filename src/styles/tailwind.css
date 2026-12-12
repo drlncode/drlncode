@@ -1,1 +1,35 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Share Tech Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@font-face {
+    font-family: "Fredoka";
+    src: url("/fonts/Fredoka-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Fredoka";
+    src: url("/fonts/Fredoka-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Share Tech Mono";
+    src: url("/fonts/ShareTechMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    font-family: var(--font-sans);
+    font-weight: 400;
+}
