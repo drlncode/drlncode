@@ -1,0 +1,43 @@
+---
+---
+
+<script is:inline>
+    function getStoredTheme() {
+        try {
+            return localStorage.getItem("theme");
+        } catch {
+            return null;
+        }
+    }
+
+    function applyTheme() {
+        const storedTheme = getStoredTheme();
+
+        const mode =
+            storedTheme === "dark" || storedTheme === "light"
+                ? storedTheme
+                : "system";
+
+        const isDark =
+            mode === "dark" ||
+            (mode === "system" &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.classList.toggle("dark", isDark);
+    }
+
+    window.applyTheme = applyTheme;
+    applyTheme();
+
+    window
+        .matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", () => {
+            const storedTheme = getStoredTheme();
+            if (storedTheme !== "dark" && storedTheme !== "light") {
+                applyTheme();
+            }
+        });
+
+    document.addEventListener("astro:after-swap", applyTheme);
+</script>
