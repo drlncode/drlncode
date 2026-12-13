@@ -31,22 +31,23 @@ const options = [
 </div>
 
 <script>
-    const buttons = document.querySelectorAll("[data-theme-value]");
+    const buttons =
+        document.querySelectorAll<HTMLButtonElement>("[data-theme-value]");
 
-    function syncActiveButton() {
+    function syncActiveButton(): void {
         const mode = document.documentElement.dataset.themeMode ?? "system";
 
         buttons.forEach((button) => {
             button.setAttribute(
                 "aria-pressed",
-                String(button.getAttribute("data-theme-value") === mode),
+                String(button.dataset.themeValue === mode),
             );
         });
     }
 
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
-            const value = button.getAttribute("data-theme-value");
+            const value = button.dataset.themeValue;
 
             if (value === "system") {
                 localStorage.removeItem("theme");

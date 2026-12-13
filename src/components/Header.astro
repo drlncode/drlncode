@@ -75,14 +75,16 @@ const navLinks = [
 </div>
 
 <script>
-    const button = document.querySelector("[data-mobile-menu-button]");
-    const menu = document.querySelector("[data-mobile-menu]");
-    const openIcon = document.querySelector("[data-menu-icon-open]");
-    const closeIcon = document.querySelector("[data-menu-icon-close]");
-    const links = document.querySelectorAll("[data-mobile-menu-link]");
+    const button =
+        document.querySelector<HTMLButtonElement>("[data-mobile-menu-button]")!;
+    const menu = document.querySelector<HTMLElement>("[data-mobile-menu]")!;
+    const openIcon = document.querySelector<HTMLElement>("[data-menu-icon-open]");
+    const closeIcon = document.querySelector<HTMLElement>("[data-menu-icon-close]");
+    const links =
+        document.querySelectorAll<HTMLAnchorElement>("[data-mobile-menu-link]");
 
     if (button && menu) {
-        function setMenuOpen(open) {
+        function setMenuOpen(open: boolean): void {
             menu.hidden = !open;
             button.setAttribute("aria-expanded", String(open));
             button.setAttribute(
@@ -102,7 +104,7 @@ const navLinks = [
         }
 
         button.addEventListener("click", () => {
-            setMenuOpen(menu.hidden);
+            setMenuOpen(menu.hidden as boolean);
         });
 
         links.forEach((link) => {

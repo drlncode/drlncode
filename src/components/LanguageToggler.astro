@@ -34,9 +34,9 @@ const restPath = rest ? `/${rest}` : "/";
 </div>
 
 <script>
-    document.querySelectorAll("[data-set-locale]").forEach((link) => {
+    document.querySelectorAll<HTMLAnchorElement>("[data-set-locale]").forEach((link) => {
         link.addEventListener("click", () => {
-            const locale = link.getAttribute("data-set-locale");
+            const locale = link.dataset.setLocale;
             document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 180}; SameSite=Lax`;
         });
     });
