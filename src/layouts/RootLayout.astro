@@ -61,7 +61,7 @@ const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
     <body class="bg-white text-black dark:bg-black dark:text-white">
         <div class='flex flex-col max-w-220 mx-auto'>
             <Header locale={locale} />
-            <div class='flex-1 min-h-[calc(100dvh-4rem)]'>
+            <div class='flex-1 min-h-[calc(100dvh-4rem)] mobile:mx-[26px]'>
                 <slot />
             </div>
             <Footer locale={locale} />

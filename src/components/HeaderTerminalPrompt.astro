@@ -16,7 +16,7 @@ const allPaths = segments.map((segment, index) => {
 <div class='flex items-center font-mono text-[15px]'>
     <div>
         <a href={getRelativeLocaleUrl(locale, '/')} class='text-gray-400'>drlncode@dev</a>
-        <span>:~$ </span>
+        <span class='mr-0.75'>:~$</span>
         {
             allPaths.map(({ segment, path }) => (
                 <span>/<a href={path} class='text-gray-400'>{segment}</a></span>
