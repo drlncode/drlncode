@@ -1,0 +1,31 @@
+---
+import { type Locale } from '@i18n/locales';
+import { ui } from '@i18n/ui';
+import ThemeToggler from '@components/ThemeToggler.astro';
+import LanguageToggler from '@components/LanguageToggler.astro';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale].layout.footer;
+---
+<footer class='pb-8'>
+    <section class='flex justify-center'>
+        <div class='w-4/5 border-t border-t-gray-400 my-2' />
+    </section>
+    <section class='flex justify-between my-5 px-5'>
+        <div>
+            <ThemeToggler />
+        </div>
+        <div>
+            <LanguageToggler />
+        </div>
+    </section>
+    <section class='flex justify-around text-center'>
+        <p class='text-gray-400 text-sm'>
+            { t.copyright }
+        </p>
+    </section>
+</footer>
