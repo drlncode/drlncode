@@ -45,6 +45,14 @@ const es = {
         project: {
             title: (name: string) => `Proyecto - ${name} | drlncode`,
             back: "Volver a proyectos",
+        },
+        notFound: {
+            title: "404 | drlncode",
+            description: "Página no encontrada",
+            message: "Página no encontrada.",
+            hint: "Puede que el enlace esté roto o que la página se haya movido.",
+            explore: "O explora el sitio:",
+            backHome: "Volver al inicio",
         }
     }
 };
@@ -96,6 +104,14 @@ const en: UI = {
         project: {
             title: (name: string) => `Project - ${name} | drlncode`,
             back: "Back to projects",
+        },
+        notFound: {
+            title: "404 | drlncode",
+            description: "Page not found",
+            message: "Page not found.",
+            hint: "The link may be broken, or the page may have moved.",
+            explore: "Or explore the site:",
+            backHome: "Back to home",
         },
     },
 };
