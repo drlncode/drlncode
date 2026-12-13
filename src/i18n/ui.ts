@@ -13,6 +13,11 @@ const es = {
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. Todos los derechos reservados.`,
+            links: {
+                github: {
+                    label: "Repositorio de GitHub",
+                }
+            }
         },
         theme: {
             label: "Tema",
@@ -53,6 +58,11 @@ const en: UI = {
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. All rights reserved.`,
+            links: {
+                github: {
+                    label: "GitHub repository",
+                }
+            }
         },
         theme: {
             label: "Theme",

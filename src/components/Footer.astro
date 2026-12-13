@@ -3,6 +3,7 @@ import { type Locale } from '@i18n/locales';
 import { ui } from '@i18n/ui';
 import ThemeToggler from '@components/ThemeToggler.astro';
 import LanguageToggler from '@components/LanguageToggler.astro';
+import GithubIcon from '@components/icons/GithubIcon.astro';
 
 interface Props {
     locale: Locale;
@@ -15,7 +16,16 @@ const t = ui[locale].layout.footer;
     <section class='flex justify-center'>
         <div class='w-[90%] border-t border-gray-400/60 my-8' />
     </section>
-    <section class='flex justify-between px-5 mobile:px-0'>
+    <section>
+        <ul class='flex justify-start pl-2 mb-5'>
+            <li>
+                <a href='https://github.com/drlncode/drlncode' target='_blank' rel='noopener noreferrer' aria-label={t.links.github.label}>
+                    <GithubIcon size={20} />
+                </a>
+            </li>
+        </ul>
+    </section>
+    <section class='flex justify-between'>
         <div>
             <ThemeToggler />
         </div>
