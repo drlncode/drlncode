@@ -6,6 +6,7 @@ import { defaultLocale, locales } from "@i18n/locales";
 
 // https://astro.build/config
 export default defineConfig({
+    site: "https://drlncode.dev",
     adapter: vercel(),
     vite: {
         plugins: [tailwindcss()],

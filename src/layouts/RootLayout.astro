@@ -16,6 +16,8 @@ const {
 } = Astro.props;
 
 const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const ogLocale = locale === "es" ? "es_ES" : "en_US";
 ---
 
 <!DOCTYPE html>
@@ -25,6 +27,17 @@ const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <ThemeScript />
         <meta name="description" content={description} />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111" />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content={ogLocale} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <title>{title}</title>
     </head>
