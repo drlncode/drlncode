@@ -17,7 +17,7 @@ const rest = (locales as readonly string[]).includes(segments[0])
 const restPath = rest ? `/${rest}` : "/";
 ---
 
-<div class="flex items-center gap-1 rounded-full border border-gray/70 bg-white/60 p-px dark:bg-black/60" role="group" aria-label="Idioma / Language">
+<div class="flex items-center gap-0.5 rounded-full bg-silver/45 p-1 shadow-sm shadow-black/10 dark:bg-surface dark:shadow-black/30" role="group" aria-label="Idioma / Language">
     {
         locales.map((loc) => (
             <a
@@ -25,7 +25,7 @@ const restPath = rest ? `/${rest}` : "/";
                 lang={loc}
                 data-set-locale={loc}
                 aria-current={loc === locale ? "true" : undefined}
-                class="rounded-full border border-transparent px-2 py-1.5 text-[0.9rem] leading-none text-inherit no-underline aria-current:border-surface/40 aria-current:bg-white aria-current:shadow focus-visible:outline-2 focus-visible:outline-surface focus-visible:outline-offset-2 dark:aria-current:border-silver/40 dark:aria-current:bg-surface dark:focus-visible:outline-silver"
+                class="flex min-h-[1.84rem] items-center rounded-full px-[0.4rem] text-sm leading-none text-inherit no-underline transition-colors duration-200 hover:bg-white/60 hover:text-black aria-current:bg-white aria-current:text-black aria-current:shadow-sm focus-visible:outline-2 focus-visible:outline-surface focus-visible:outline-offset-2 dark:hover:bg-black/40 dark:hover:text-white dark:aria-current:bg-black dark:aria-current:text-white dark:focus-visible:outline-silver"
             >
                 {languageNames[loc]}
             </a>
@@ -41,3 +41,10 @@ const restPath = rest ? `/${rest}` : "/";
         });
     });
 </script>
+
+<style>
+    a[data-set-locale],
+    a[data-set-locale]:hover {
+        border-bottom: 0;
+    }
+</style>

@@ -13,7 +13,7 @@ const { value, label, pressed } = Astro.props;
     data-theme-value={value}
     aria-label={label}
     aria-pressed={pressed}
-    class="cursor-pointer rounded-full border border-transparent bg-transparent p-1 text-inherit aria-pressed:border-surface/40 aria-pressed:bg-white aria-pressed:shadow focus-visible:outline-2 focus-visible:outline-surface focus-visible:outline-offset-2 dark:aria-pressed:border-silver/40 dark:aria-pressed:bg-surface dark:focus-visible:outline-silver"
+    class="flex size-[1.84rem] cursor-pointer items-center justify-center rounded-full text-inherit transition-colors duration-200 hover:bg-white/60 hover:text-black aria-pressed:bg-white aria-pressed:text-black aria-pressed:shadow-sm focus-visible:outline-2 focus-visible:outline-surface focus-visible:outline-offset-2 dark:hover:bg-black/40 dark:hover:text-white dark:aria-pressed:bg-black dark:aria-pressed:text-white dark:focus-visible:outline-silver"
 >
     <slot />
 </button>
