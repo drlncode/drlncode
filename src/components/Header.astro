@@ -13,11 +13,11 @@ const { locale } = Astro.props;
 const t = ui[locale];
 ---
 
-<header>
-    <nav>
+<header class='flex justify-between items-center py-5'>
+    <HeaderTerminalPrompt />
+    <nav class='flex justify-center gap-6'>
         <a href={getRelativeLocaleUrl(locale, "/about")}>{t.layout.header.nav.about}</a>
         <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.layout.header.nav.projects}</a>
         <a href={getRelativeLocaleUrl(locale, "/contact")}>{t.layout.header.nav.contact}</a>
     </nav>
-    <HeaderTerminalPrompt />
 </header>
