@@ -8,14 +8,16 @@ import { defaultLocale, type Locale } from "@i18n/locales";
 interface Props {
     title?: string;
     description?: string;
+    locale?: Locale;
 }
 
 const {
     title = "Portfolio",
     description = "Personal portfolio of drlncode",
+    locale: localeProp,
 } = Astro.props;
 
-const locale = (Astro.currentLocale ?? defaultLocale) as Locale;
+const locale = (localeProp ?? Astro.currentLocale ?? defaultLocale) as Locale;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const ogLocale = locale === "es" ? "es_ES" : "en_US";
 ---
