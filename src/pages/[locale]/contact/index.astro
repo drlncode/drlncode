@@ -1,9 +1,13 @@
 ---
 import RootLayout from "@layouts/RootLayout.astro";
-import { locales } from '@i18n/locales';
+import { ui } from "@i18n/ui";
+import { locales, type Locale } from "@i18n/locales";
 
-export async function getStaticPaths() {
+export function getStaticPaths() {
     return locales.map((locale) => ({ params: { locale } }));
 }
+
+const { locale } = Astro.params as { locale: Locale };
+const t = ui[locale];
 ---
-<RootLayout title="Contact | drlncode" />
+<RootLayout title={t.pages.contact.title} />

@@ -25,6 +25,9 @@ const es = {
             light: "Usar el tema claro",
             dark: "Usar el tema oscuro",
         },
+        language: {
+            label: "Idioma",
+        },
     },
     pages: {
         home: {
@@ -32,6 +35,9 @@ const es = {
         },
         about: {
             title: "Conóceme | drlncode",
+        },
+        contact: {
+            title: "Contacto | drlncode",
         },
         projects: {
             title: "Proyectos | drlncode",
@@ -70,6 +76,9 @@ const en: UI = {
             light: "Use light theme",
             dark: "Use dark theme",
         },
+        language: {
+            label: "Language",
+        },
     },
     pages: {
         home: {
@@ -77,6 +86,9 @@ const en: UI = {
         },
         about: {
             title: "About | drlncode",
+        },
+        contact: {
+            title: "Contact | drlncode",
         },
         projects: {
             title: "Projects | drlncode",
