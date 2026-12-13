@@ -2,6 +2,8 @@
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { ui } from "@i18n/ui";
 import HeaderTerminalPrompt from '@components/HeaderTerminalPrompt.astro';
+import TwoBarsIcon from '@components/icons/TwoBarsIcon.astro';
+import XIcon from '@components/icons/XIcon.astro';
 
 import type { Locale } from '@/i18n/locales';
 
@@ -11,13 +13,114 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = ui[locale];
+
+const navLinks = [
+    {
+        href: getRelativeLocaleUrl(locale, "/about"),
+        label: t.layout.header.nav.about,
+    },
+    {
+        href: getRelativeLocaleUrl(locale, "/projects"),
+        label: t.layout.header.nav.projects,
+    },
+    {
+        href: getRelativeLocaleUrl(locale, "/contact"),
+        label: t.layout.header.nav.contact,
+    },
+];
 ---
 
-<header class='flex justify-between items-center py-5'>
+<header class='relative z-50 flex items-center justify-between py-5 mobile:mx-8 select-none'>
     <HeaderTerminalPrompt />
-    <nav class='flex justify-center gap-6'>
-        <a href={getRelativeLocaleUrl(locale, "/about")}>{t.layout.header.nav.about}</a>
-        <a href={getRelativeLocaleUrl(locale, "/projects")}>{t.layout.header.nav.projects}</a>
-        <a href={getRelativeLocaleUrl(locale, "/contact")}>{t.layout.header.nav.contact}</a>
+    <nav class='flex justify-center gap-6 mobile:hidden'>
+        {navLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
+    <button
+        type='button'
+        data-mobile-menu-button
+        data-open-label={t.layout.header.openMenu}
+        data-close-label={t.layout.header.closeMenu}
+        aria-label={t.layout.header.openMenu}
+        aria-expanded='false'
+        aria-controls='mobile-menu'
+        class='hidden size-10 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-silver/45 focus-visible:outline-2 focus-visible:outline-surface focus-visible:outline-offset-2 dark:hover:bg-surface dark:focus-visible:outline-silver mobile:flex'
+    >
+        <span data-menu-icon-open class='leading-none'>
+            <TwoBarsIcon />
+        </span>
+        <span data-menu-icon-close class='leading-none' hidden>
+            <XIcon />
+        </span>
+    </button>
 </header>
+
+<div
+    id='mobile-menu'
+    data-mobile-menu
+    hidden
+    class='fixed inset-0 z-40 bg-white text-black desktop:hidden dark:bg-black dark:text-white'
+>
+    <nav class='flex h-full flex-col items-center justify-center gap-10 text-3xl'>
+        {
+            navLinks.map(({ href, label }, index) => (
+                <a
+                    href={href}
+                    data-mobile-menu-link
+                    class='mobile-menu-link-animation'
+                    style={`animation-delay: ${index * 100}ms`}
+                >{label}</a>
+            ))
+        }
+    </nav>
+</div>
+
+<script>
+    const button = document.querySelector("[data-mobile-menu-button]");
+    const menu = document.querySelector("[data-mobile-menu]");
+    const openIcon = document.querySelector("[data-menu-icon-open]");
+    const closeIcon = document.querySelector("[data-menu-icon-close]");
+    const links = document.querySelectorAll("[data-mobile-menu-link]");
+
+    if (button && menu) {
+        function setMenuOpen(open) {
+            menu.hidden = !open;
+            button.setAttribute("aria-expanded", String(open));
+            button.setAttribute(
+                "aria-label",
+                (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
+            );
+            if (openIcon) openIcon.hidden = open;
+            if (closeIcon) closeIcon.hidden = !open;
+
+            document.documentElement.classList.toggle("overflow-hidden", open);
+
+            if (open) {
+                links[0]?.focus();
+            } else if (menu.contains(document.activeElement)) {
+                button.focus();
+            }
+        }
+
+        button.addEventListener("click", () => {
+            setMenuOpen(menu.hidden);
+        });
+
+        links.forEach((link) => {
+            link.addEventListener("click", () => setMenuOpen(false));
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !menu.hidden) {
+                setMenuOpen(false);
+            }
+        });
+
+        window
+            .matchMedia("(width > 960px)")
+            .addEventListener("change", (event) => {
+                if (event.matches && !menu.hidden) {
+                    setMenuOpen(false);
+                }
+            });
+    }
+</script>

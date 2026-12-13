@@ -7,7 +7,9 @@ const es = {
                 about: "Conóceme",
                 projects: "Proyectos",
                 contact: "Contacto",
-            }
+            },
+            openMenu: "Abrir menú",
+            closeMenu: "Cerrar menú",
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. Todos los derechos reservados.`,
@@ -46,6 +48,8 @@ const en: UI = {
                 projects: "Projects",
                 contact: "Contact",
             },
+            openMenu: "Open menu",
+            closeMenu: "Close menu",
         },
         footer: {
             copyright: `© ${new Date().getFullYear()} drlncode. All rights reserved.`,
