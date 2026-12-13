@@ -1,0 +1,31 @@
+---
+const { size = 100 } = Astro.props;
+---
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width={size} height={size}>
+    <defs>
+        <clipPath id="paper-plane-clip">
+            <path d="M922 78 604 306l31 118 24-79Z" />
+        </clipPath>
+    </defs>
+    <path d="M76 922c69-47 146-117 192-187 24-40 18-113-10-113-30 0-36 83 10 113 52 31 194-40 346-291" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="15 19" />
+    <g stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M508 224 922 78 604 306Z" class="paper-plane-face" />
+        <path d="M922 78 604 306l31 118 24-79Z" class="paper-plane-face" stroke="none" />
+        <g clip-path="url(#paper-plane-clip)" stroke-width="4">
+            <path d="m885 85 40 18m-63-3 50 22m-73-7 60 26m-83-11 70 30m-93-15 80 34m-103-19 90 38m-113-23 100 42m-123-27 110 46m-133-31 120 50m-143-35 130 54m-153-39 140 58m-163-43 150 62m-173-47 160 66m-174-49 160 66m-160-44 145 60m-142-36 127 52m-123-28 108 44m-104-20 89 36m-85-12 70 28" />
+        </g>
+        <path d="M922 78 604 306l31 118 24-79Z" fill="none" />
+        <path d="m635 424 24-79 31 14ZM922 78 659 345l119 53Z" class="paper-plane-face" />
+    </g>
+</svg>
+
+<style>
+    .paper-plane-face {
+        fill: var(--color-white);
+    }
+
+    :global(.dark) .paper-plane-face {
+        fill: var(--color-black);
+    }
+</style>
