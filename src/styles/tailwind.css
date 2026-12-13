@@ -56,3 +56,11 @@
     50% { opacity: 1; }
     100% { opacity: 0; }
 }
+
+a {
+    border-bottom: 1px solid transparent;
+
+    &:hover {
+        border-bottom-color: var(--color-gray);
+    }
+}
