@@ -32,7 +32,7 @@ const navLinks = [
 
 <header class='relative z-50 flex items-center justify-between py-5 select-none'>
     <HeaderTerminalPrompt />
-    <nav class='flex justify-center gap-6 mobile:hidden'>
+    <nav class='flex justify-center gap-6 font-mono mobile:hidden'>
         {navLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
     <button
@@ -60,7 +60,7 @@ const navLinks = [
     hidden
     class='fixed inset-0 z-40 bg-white text-black desktop:hidden dark:bg-black dark:text-white'
 >
-    <nav class='flex h-full flex-col items-center justify-center gap-10 text-3xl'>
+    <nav class='flex h-full flex-col items-center justify-center gap-10 font-mono text-3xl'>
         {
             navLinks.map(({ href, label }, index) => (
                 <a
