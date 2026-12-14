@@ -90,7 +90,7 @@ async function onSubmit({ email }: ReceiveEmailFormValues) {
 
 El email queda guardado en el flujo, así precarga el registro y sobrevive al
 botón de volver. La recuperación de contraseña reutiliza un único componente
-para sus tres pantallas —email, código y contraseña nueva—, y los errores se
+para sus tres pantallas: email, código y contraseña nueva. Y los errores se
 presentan según el código HTTP: un 400 es formato inválido, un 422 es código
 incorrecto.
 

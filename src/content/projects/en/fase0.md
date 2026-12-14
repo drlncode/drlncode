@@ -1,6 +1,6 @@
 ---
 name: "Fase0"
-description: "A real-time chat app with accounts, friends and profiles. I built it to understand how messages can arrive instantly, get confirmed and stay in order without ever duplicating."
+description: "A chat app with live messaging, accounts, friends and profiles. I built it to understand how messages can arrive instantly, get confirmed and stay in order without ever duplicating."
 status: completed
 featured: true
 links:
@@ -21,9 +21,9 @@ highlights:
 
 ## Overview
 
-Fase0 is a chat app I built to learn how real-time messaging actually works
+Fase0 is a chat app I built to learn how messaging in real time actually works
 under the hood. You create an account, add friends by username, and chat with
-them — messages arrive over a WebSocket, and you can edit, delete or reply to
+them. Messages arrive over a WebSocket, and you can edit, delete or reply to
 them, with read receipts included.
 
 ## Technical decisions
@@ -61,7 +61,7 @@ confirmation.
 
 ### How I handle auth
 
-Sign-in, sign-up, email confirmation and cold start all go through the same
+Login, registration, email confirmation and cold start all go through the same
 verification. None of them marks the session as valid on its own: they all
 store the received token and go back to `pending`, so the check above is the
 only one that decides. Signing out undoes that path and also goes through
@@ -89,9 +89,9 @@ async function onSubmit({ email }: ReceiveEmailFormValues) {
 }
 ```
 
-The email stays in the flow state, so it prefills sign-up and survives going
-back. Password recovery reuses a single component for its three screens —
-email, code and new password—, and errors are shown by HTTP status: a 400 is
+The email stays in the flow state, so it prefills the registration form and survives going
+back. Password recovery reuses a single component for its three screens:
+email, code and new password. And errors are shown by HTTP status: a 400 is
 an invalid format, a 422 is an invalid code.
 
 ### REST and the socket write the same thing
