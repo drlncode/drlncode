@@ -19,6 +19,15 @@ const locale =
 const t = ui[locale].pages.notFound;
 const nav = ui[locale].layout.header.nav;
 
+const pathSegments = Astro.url.pathname.split("/").filter(Boolean);
+const requestedSegments = asLocale(pathSegments[0])
+    ? pathSegments.slice(1)
+    : pathSegments;
+const requestedPath =
+    requestedSegments.length > 0
+        ? `/${requestedSegments.join("/")}`
+        : Astro.url.pathname;
+
 const links = [
     { href: getRelativeLocaleUrl(locale, "/"), label: t.backHome },
     { href: getRelativeLocaleUrl(locale, "/about"), label: nav.about },
@@ -32,15 +41,21 @@ const links = [
     description={t.description}
     locale={locale}
 >
-    <section class="flex flex-col items-center justify-center py-16 text-center">
+    <section class="flex flex-col items-center justify-center pt-10 pb-16 text-center">
+        <div
+            aria-hidden="true"
+            class="mb-10 self-start text-left font-mono text-black/50 dark:text-white/50"
+        >
+            <p>$ cd {requestedPath}</p>
+            <p>bash: cd: {requestedPath}: No such file or directory</p>
+        </div>
+
         <div class="flex items-center justify-center gap-4 mobile:flex-col desktop:flex-row">
             <h1 class="font-mono text-9xl leading-none">404</h1>
             <span aria-hidden="true" class="leading-none">
                 <PaperPlaneIcon size={280} />
             </span>
         </div>
-
-        <p class="mt-8 text-xl">{t.message}</p>
 
         <div class="mt-12">
             <p class="text-gray-400">{t.hint} {t.explore}</p>
