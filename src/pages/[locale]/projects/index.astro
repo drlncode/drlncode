@@ -4,9 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { getCollection, getEntries, getEntry, render } from "astro:content";
 import { ui } from "@i18n/ui";
 import { locales, type Locale } from "@i18n/locales";
-import ArrowUpRight from "@components/icons/ArrowUpRight.astro";
-import GithubIcon from "@components/icons/GithubIcon.astro";
-import TechIcon from "@components/icons/TechIcon.astro";
+import ProjectListItem from "@components/ProjectListItem.astro";
 
 export function getStaticPaths() {
     return locales.map((locale) => ({ params: { locale } }));
@@ -20,14 +18,17 @@ const projects = await getCollection("projects", ({ id }) =>
 );
 
 const projectsWithTechnologies = await Promise.all(
-    projects.map(async (project) => ({
-        project,
-        technologies: await getEntries(project.data.technologies),
-    })),
-);
+    projects.map(async (project) => {
+        const slug = project.id.split("/")[1] ?? "";
 
-const actionClass =
-    "inline-flex items-center gap-1.5 border border-gray px-3 py-1 font-mono text-sm hover:border-black dark:hover:border-white";
+        return {
+            project,
+            technologies: await getEntries(project.data.technologies),
+            href: getRelativeLocaleUrl(locale, `/projects/${slug}`),
+            status: t.pages.projects.statuses[project.data.status],
+        };
+    }),
+);
 
 const intro = await getEntry("pages", `${locale}/projects`);
 
@@ -52,77 +53,16 @@ const { Content } = await render(intro);
 
             <div class="mt-8 space-y-12">
                 {
-                    projectsWithTechnologies.map(({ project, technologies }) => {
-                        const slug = project.id.split("/")[1] ?? "";
-                        const href = getRelativeLocaleUrl(
-                            locale,
-                            `/projects/${slug}`,
-                        );
-                        const status =
-                            t.pages.projects.statuses[project.data.status];
-                        return (
-                            <article>
-                                <h2 class="flex flex-wrap items-baseline gap-x-3 font-mono text-2xl">
-                                    <a href={href}>{slug}/</a>
-                                    <span class="ml-auto text-sm text-black/50 dark:text-white/50">
-                                        {status}
-                                    </span>
-                                </h2>
-                                <p class="mt-3 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
-                                    {project.data.description}
-                                </p>
-                                <div class="mt-2 pt-2">
-                                    {technologies.length > 0 && (
-                                        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm text-black/60 dark:text-white/60">
-                                            {technologies.map(
-                                                (technology, index) => (
-                                                    <span class="inline-flex items-center gap-1.5">
-                                                        {index > 0 && (
-                                                            <span aria-hidden="true">
-                                                                ·
-                                                            </span>
-                                                        )}
-                                                        <TechIcon
-                                                            name={technology.data.icon}
-                                                            size={18}
-                                                        />
-                                                        {technology.data.name}
-                                                    </span>
-                                                ),
-                                            )}
-                                        </p>
-                                    )}
-                                    {(project.data.links.url ||
-                                        project.data.links.repo) && (
-                                        <div class="mt-4 flex flex-wrap gap-2">
-                                            {project.data.links.url && (
-                                                <a
-                                                    class={actionClass}
-                                                    href={project.data.links.url}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    {t.pages.projects.live}
-                                                    <ArrowUpRight size={14} />
-                                                </a>
-                                            )}
-                                            {project.data.links.repo && (
-                                                <a
-                                                    class={actionClass}
-                                                    href={project.data.links.repo}
-                                                    target="_blank"
-                                                    rel="noopener noreferrer"
-                                                >
-                                                    <GithubIcon size={14} />
-                                                    {t.pages.projects.repository}
-                                                </a>
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-                            </article>
-                        );
-                    })
+                    projectsWithTechnologies.map((item) => (
+                        <ProjectListItem
+                            project={item.project}
+                            technologies={item.technologies}
+                            href={item.href}
+                            status={item.status}
+                            liveLabel={t.pages.projects.live}
+                            repositoryLabel={t.pages.projects.repository}
+                        />
+                    ))
                 }
             </div>
         </div>
