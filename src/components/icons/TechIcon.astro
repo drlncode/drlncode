@@ -1,0 +1,55 @@
+---
+import AstroIcon from "@components/icons/tech/astro-icon.astro";
+import ExpressIcon from "@components/icons/tech/express-icon.astro";
+import MongodbIcon from "@components/icons/tech/mongodb-icon.astro";
+import NextjsIcon from "@components/icons/tech/nextjs-icon.astro";
+import NodejsIcon from "@components/icons/tech/nodejs-icon.astro";
+import ReactIcon from "@components/icons/tech/react-icon.astro";
+import TailwindCssIcon from "@components/icons/tech/tailwindcss-icon.astro";
+import TsIcon from "@components/icons/tech/ts-icon.astro";
+import SocketioIcon from "@components/icons/tech/socketio-icon.astro";
+
+interface Props {
+    name: string;
+    size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+
+const icons = {
+    "astro-icon": AstroIcon,
+    "express-icon": ExpressIcon,
+    "mongodb-icon": MongodbIcon,
+    "nextjs-icon": NextjsIcon,
+    "nodejs-icon": NodejsIcon,
+    "react-icon": ReactIcon,
+    "tailwindcss-icon": TailwindCssIcon,
+    "tailwind-icon": TailwindCssIcon,
+    "ts-icon": TsIcon,
+    "socketio-icon": SocketioIcon,
+};
+
+const colors = {
+    "astro-icon": "text-[#FF5D01] dark:text-[#FF8A3D]",
+    "express-icon": "text-black dark:text-white",
+    "mongodb-icon": "text-[#47A26B] dark:text-[#6CC24A]",
+    "nextjs-icon": "text-black dark:text-white",
+    "nodejs-icon": "text-[#5FA04E] dark:text-[#7AC74F]",
+    "react-icon": "text-[#087EA4] dark:text-[#61DAFB]",
+    "tailwindcss-icon": "text-[#0891B2] dark:text-[#22D3EE]",
+    "tailwind-icon": "text-[#0891B2] dark:text-[#22D3EE]",
+    "ts-icon": "text-[#3178C6] dark:text-[#6CB2F5]",
+    "socketio-icon": "text-[#010101] dark:text-[#F9F9F9]",
+};
+
+const Icon = icons[name as keyof typeof icons];
+const colorClass = colors[name as keyof typeof colors] ?? "text-current";
+---
+
+{
+    Icon && (
+        <span class={`inline-flex shrink-0 ${colorClass}`}>
+            <Icon size={size} />
+        </span>
+    )
+}
