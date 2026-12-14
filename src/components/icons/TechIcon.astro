@@ -8,6 +8,9 @@ import ReactIcon from "@components/icons/tech/react-icon.astro";
 import TailwindCssIcon from "@components/icons/tech/tailwindcss-icon.astro";
 import TsIcon from "@components/icons/tech/ts-icon.astro";
 import SocketioIcon from "@components/icons/tech/socketio-icon.astro";
+import ViteIcon from "@components/icons/tech/vite-icon.astro";
+import ReactRouterIcon from "@components/icons/tech/reactrouter-icon.astro";
+import ZustandIcon from "@components/icons/tech/zustand-icon.astro";
 
 interface Props {
     name: string;
@@ -27,6 +30,9 @@ const icons = {
     "tailwind-icon": TailwindCssIcon,
     "ts-icon": TsIcon,
     "socketio-icon": SocketioIcon,
+    "vite-icon": ViteIcon,
+    "reactrouter-icon": ReactRouterIcon,
+    "zustand-icon": ZustandIcon,
 };
 
 const colors = {
@@ -40,6 +46,9 @@ const colors = {
     "tailwind-icon": "text-[#0891B2] dark:text-[#22D3EE]",
     "ts-icon": "text-[#3178C6] dark:text-[#6CB2F5]",
     "socketio-icon": "text-[#010101] dark:text-[#F9F9F9]",
+    "vite-icon": "text-[#646CFF] dark:text-[#8B93FF]",
+    "reactrouter-icon": "text-[#F44250] dark:text-[#FF6B74]",
+    "zustand-icon": "text-[#9C7B5A] dark:text-[#C8A88A]",
 };
 
 const Icon = icons[name as keyof typeof icons];
