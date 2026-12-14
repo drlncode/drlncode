@@ -19,6 +19,15 @@ export default defineConfig({
             prefixDefaultLocale: true,
         },
     },
+    markdown: {
+        shikiConfig: {
+            themes: {
+                light: "github-light",
+                dark: "github-dark",
+            },
+            defaultColor: false,
+        },
+    },
     env: {
         schema: {
             GITHUB_REPO_INFO_ENDPOINT: envField.string({ context: 'client', access: 'public' }),
