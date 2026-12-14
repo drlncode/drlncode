@@ -20,7 +20,7 @@ const technologies = defineCollection({
 
 const projects = defineCollection({
     loader: glob({ base: "./src/content/projects", pattern: "**/*.md" }),
-    schema: ({ image }) =>
+    schema: () =>
         z.object({
             name: z.string(),
             description: z.string(),
@@ -38,12 +38,6 @@ const projects = defineCollection({
                 .default({}),
             technologies: z.array(reference("technologies")).default([]),
             highlights: z.array(z.string()).default([]),
-            cover: z
-                .object({
-                    src: image(),
-                    alt: z.string(),
-                })
-                .optional(),
         }),
 });
 
