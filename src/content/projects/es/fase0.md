@@ -10,10 +10,12 @@ technologies:
   - react
   - socket.io
   - typescript
+  - vite
+  - zustand
   - tailwindcss
+  - react-router
 highlights:
   - "Los mensajes aparecen al instante mientras el servidor los confirma, y luego ocupan su sitio sin duplicados."
-  - "El código está organizado por funcionalidad —auth, chats, amigos, mensajes— en vez de una carpeta enorme de componentes."
   - "El flujo completo funciona: registro, confirmación del correo, amigos y chat. En español e inglés, pensado sobre todo para móvil."
 ---
 
@@ -26,37 +28,142 @@ editar, borrar o responder, y hay confirmación de lectura.
 
 ## Decisiones técnicas
 
-Usé React 19 con Vite y TypeScript, y repartí el código por funcionalidad:
-`auth`, `chats`, `messages`, `friends`, `users` y `media`, cada una con sus
-hooks, servicios y tipos. Compartir todo entre features se volvió un lío
-enseguida, así que lo común quedó en una carpeta `shared/`.
+### La sesión no es un booleano
 
-El estado va en stores de Zustand. Los mensajes se guardan por chat en un
-`Map`, lo que facilita mezclar las respuestas paginadas de la API con los
-eventos del socket. Los formularios usan React Hook Form con Zod, y la
-interfaz está traducida con i18next (español e inglés, un namespace por
-funcionalidad).
+El token guardado en `localStorage` solo demuestra que alguna vez hubo una
+sesión, no que siga viva. Por eso el arranque entra en `pending` y espera a
+que el servidor decida antes de pintar nada.
 
-## Problemas resueltos
+```ts
+async function checkSession(session: string) {
+  const result = await authVerifySession();
 
-Lo difícil no fue conectar el socket, sino que todo cuadre cuando los mensajes
-llegan por dos sitios a la vez. Uno por `_id` y sin duplicar al insertar, y
-cuando envías un mensaje se muestra al momento con un id temporal; al llegar
-su versión confirmada, ocupa ese sitio.
+  if (result.success) {
+    dispatch({ type: 'SET_AS_VALID', payload: { ...result.data, session } });
+    return;
+  }
 
-Cargar mensajes antiguos arriba sin que la vista saltara fue otro. Guardo la
-posición del scroll antes de pedir la página y la restauro después. Y las
-confirmaciones de lectura hacían una petición por mensaje, así que ahora se
-agrupan en lotes con una pequeña espera, y se reintentan si fallan.
+  if (!result.error || result.error.status === 401) {
+    localStorage.removeItem(SESSION_KEY);
+    dispatch({ type: 'SET_AS_INVALID' });
+    return;
+  }
 
-## Qué aprendí
+  if (result.error.status === 403) {
+    dispatch({ type: 'SET_AS_PRE_VALID', payload: { session } });
+  }
+}
+```
 
-Que en un chat el socket es la parte fácil. Lo que cuesta es que todo se
-mantenga consistente. Y que se nota mucho lo pequeño: los skeletons al cargar,
-los estados vacíos, no perder el sitio cuando haces scroll. Eso es gran parte
-de que una app se sienta terminada.
+El 403 es el caso interesante: la cuenta existe, pero el correo aún no está
+confirmado. Ese estado no entra en la app, solo puede completar la
+confirmación.
 
-## Siguientes pasos
+### Cómo manejo el auth
 
-Tests. Todavía no hay ninguno, y lo que más me gustaría cubrir es la lógica de
-los mensajes optimistas y los flujos de autenticación.
+Login, registro, confirmación de correo y arranque en frío pasan por la
+misma verificación. Ninguno da la sesión por válida por su cuenta: todos
+guardan el token recibido y vuelven a `pending`, para que el verificador de
+arriba sea el único que decide. Cerrar sesión deshace el camino y también
+pasa por `pending`.
+
+El flujo de entrada evita preguntar si el usuario quiere iniciar sesión o
+registrarse. Pide solo el email y deriva según exista o no en el servidor.
+
+```tsx
+async function onSubmit({ email }: ReceiveEmailFormValues) {
+  setLoading(true);
+
+  const result = await isEmailAvailable({ email });
+  setEmail(email);
+  setLoading(false);
+
+  if (!result.success) {
+    setError('email', { message: result.error.message });
+    return;
+  }
+
+  if (!result.isAvailable) goToStep('login');
+  else goToStep('register');
+}
+```
+
+El email queda guardado en el flujo, así precarga el registro y sobrevive al
+botón de volver. La recuperación de contraseña reutiliza un único componente
+para sus tres pantallas —email, código y contraseña nueva—, y los errores se
+presentan según el código HTTP: un 400 es formato inválido, un 422 es código
+incorrecto.
+
+### REST y el socket escriben lo mismo
+
+Un mismo mensaje puede llegar por la paginación HTTP, por un evento en vivo
+del socket o por el eco de tu propio envío. Sin una regla común, eso son
+duplicados y pisadas constantes. La regla es fusionar por identidad, con la
+última versión ganando:
+
+```ts
+function mergeMessages(
+  existing: StoreMessage[],
+  incoming: VisibleMessage[],
+): StoreMessage[] {
+  const byId = new Map(existing.map(message => [message._id, message]));
+
+  for (const message of incoming) {
+    byId.set(message._id, message);
+  }
+
+  return [...byId.values()];
+}
+
+function applyPage(chatId: string, page: VisibleMessage[]) {
+  const chat = chats.get(chatId);
+  if (!chat) return;
+
+  chats.set(chatId, {
+    ...chat,
+    state: 'success',
+    messages: mergeMessages(chat.messages, page),
+  });
+}
+```
+
+El orden lo lleva el propio array: el store guarda lo más reciente primero y
+la vista lo invierte al renderizar. Da igual la vía por la que llegue un
+cambio, siempre aterriza en el mismo sitio y una sola vez.
+
+### Envío optimista con temp_id
+
+Un chat que espera al servidor antes de pintar lo que escribiste se siente
+roto. El mensaje aparece al instante con un id temporal y estado `SENDING`:
+la burbuja muestra que aún no es real y no ofrece editarlo ni borrarlo para
+todos.
+
+Ese id temporal viaja al servidor como `temp_id`, y la confirmación puede
+volver por la respuesta HTTP o por el evento del socket, en cualquier orden.
+
+```ts
+const optimistic = createOptimisticMessage({
+  chatId: body.chatId,
+  senderId: user._id,
+  content: body.content,
+  replyTo: body.replyTo,
+});
+
+addOptimisticMessage(body.chatId, optimistic);
+
+const result = await createMessage({
+  ...body,
+  temp_id: optimistic._id,
+});
+
+if (result.success) {
+  replaceOptimisticMessage(body.chatId, optimistic._id, result.data.message);
+} else {
+  removeMessage(body.chatId, optimistic._id);
+}
+```
+
+Ambas rutas llaman a la misma acción: sustituye el temporal en su sitio, sin
+mover el mensaje, y deduplica si la otra vía ya lo reemplazó. Si el envío
+falla, el optimista se retira. Se pierde el mensaje, pero nunca queda en
+pantalla un fantasma que el servidor jamás recibió.

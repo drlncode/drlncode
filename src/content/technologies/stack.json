@@ -61,5 +61,26 @@
         "category": "library",
         "icon": "socketio-icon",
         "url": "https://socket.io/"
+    },
+    {
+        "id": "vite",
+        "name": "Vite",
+        "category": "framework",
+        "icon": "vite-icon",
+        "url": "https://vite.dev/"
+    },
+    {
+        "id": "react-router",
+        "name": "React Router",
+        "category": "library",
+        "icon": "reactrouter-icon",
+        "url": "https://reactrouter.com/"
+    },
+    {
+        "id": "zustand",
+        "name": "Zustand",
+        "category": "library",
+        "icon": "zustand-icon",
+        "url": "https://zustand.docs.pmnd.rs/"
     }
 ]
