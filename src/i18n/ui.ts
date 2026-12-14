@@ -41,6 +41,14 @@ const es = {
         },
         projects: {
             title: "Proyectos | drlncode",
+            heading: "Proyectos",
+            live: "Abrir",
+            repository: "Repositorio",
+            statuses: {
+                "in-progress": "en curso",
+                completed: "terminado",
+                archived: "archivado",
+            },
         },
         project: {
             title: (name: string) => `Proyecto - ${name} | drlncode`,
@@ -100,6 +108,14 @@ const en: UI = {
         },
         projects: {
             title: "Projects | drlncode",
+            heading: "Projects",
+            live: "Open",
+            repository: "Repository",
+            statuses: {
+                "in-progress": "in progress",
+                completed: "completed",
+                archived: "archived",
+            },
         },
         project: {
             title: (name: string) => `Project - ${name} | drlncode`,
