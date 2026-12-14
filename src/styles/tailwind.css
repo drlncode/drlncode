@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
     --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
@@ -9,6 +10,8 @@
     --color-gray: #A3A3A3;
     --color-surface: #262626;
     --color-black: #111111;
+
+    --color-github-gold: #E3B341;
 }
 
 @font-face {
@@ -75,10 +78,12 @@
     }
 }
 
-a {
-    border-bottom: 1px solid transparent;
+@layer base {
+    a {
+        border-bottom: 1px solid transparent;
 
-    &:hover {
-        border-bottom-color: var(--color-gray);
+        &:hover {
+            border-bottom-color: var(--color-gray);
+        }
     }
 }
