@@ -1,6 +1,6 @@
 ---
 name: "Fase0"
-description: "A real-time chat app with accounts, friends and live messages, built with React, TypeScript and Vite."
+description: "A real-time chat app with accounts, friends and profiles. I built it to understand how messages can arrive instantly, get confirmed and stay in order without ever duplicating."
 status: completed
 featured: true
 links:
@@ -8,6 +8,7 @@ links:
   url: https://fase0.drlncode.dev
 technologies:
   - react
+  - socket.io
   - typescript
   - tailwindcss
 highlights:

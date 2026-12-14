@@ -54,5 +54,12 @@
         "category": "database",
         "icon": "mongodb-icon",
         "url": "https://www.mongodb.com/"
+    },
+    {
+        "id": "socket.io",
+        "name": "Socket.IO",
+        "category": "library",
+        "icon": "socketio-icon",
+        "url": "https://socket.io/"
     }
 ]

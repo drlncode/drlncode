@@ -47,4 +47,9 @@ const projects = defineCollection({
         }),
 });
 
-export const collections = { projects, technologies };
+const pages = defineCollection({
+    loader: glob({ base: "./src/content/pages", pattern: "**/*.md" }),
+    schema: z.object({}),
+});
+
+export const collections = { projects, technologies, pages };
