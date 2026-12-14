@@ -1,0 +1,50 @@
+---
+// Astro.response.headers.set('Cache-Control', 'public, max-age=60, s-maxage=60');
+
+import { GITHUB_REPO_INFO_ENDPOINT } from 'astro:env/client';
+import StarIcon from "@components/icons/StarIcon.astro";
+
+interface RepoStarsProps {
+    owner: string;
+    repo: string;
+}
+
+const { owner, repo } = Astro.props as RepoStarsProps;
+
+const fetchRepoStars = async (): Promise<{ stargazers_count: number | null }> => {
+    try {
+        const endpoint = GITHUB_REPO_INFO_ENDPOINT.replace(/\/+$/, "");
+        const res = await fetch(`${endpoint}/${owner}/${repo}`);
+
+        if (!res.ok) {
+            return { stargazers_count: null };
+        }
+
+        const data = await res.json() as { stargazers_count?: number };
+        return {
+            stargazers_count:
+                typeof data.stargazers_count === "number"
+                    ? data.stargazers_count
+                    : null,
+        };
+    } catch (error) {
+        return { stargazers_count: null };
+    }
+}
+
+const result = await fetchRepoStars();
+---
+
+{result.stargazers_count !== null ? (
+    <span class="inline-flex items-center gap-1 text-sm text-gray-700 dark:text-gray-300 mt-1">
+        <span class="inline-flex text-github-gold">
+            <StarIcon size={16} />
+        </span>
+        {result.stargazers_count}
+    </span>
+) : (
+    <span class="inline-flex items-center gap-1 text-sm font-mono text-gray-700 dark:text-gray-300">
+        <StarIcon size={14} />
+        N/A
+    </span>
+)}
