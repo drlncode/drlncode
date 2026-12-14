@@ -77,7 +77,11 @@ const backHref = getRelativeLocaleUrl(locale, "/projects");
             )
         }
 
-        <div class="prose mt-12 max-w-3xl dark:prose-invert">
+        <p class="mt-12 font-mono text-black/50 dark:text-white/50">
+            $ cat {slug}.md
+        </p>
+
+        <div class="prose mt-5 max-w-3xl dark:prose-invert">
             <Content />
         </div>
 
