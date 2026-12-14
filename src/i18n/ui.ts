@@ -44,6 +44,7 @@ const es = {
             heading: "Proyectos",
             live: "Abrir",
             repository: "Repositorio",
+            private: "Privado",
         },
         project: {
             title: (name: string) => `Proyecto - ${name} | drlncode`,
@@ -111,6 +112,7 @@ const en: UI = {
             heading: "Projects",
             live: "Open",
             repository: "Repository",
+            private: "Private",
         },
         project: {
             title: (name: string) => `Project - ${name} | drlncode`,

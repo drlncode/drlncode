@@ -3,15 +3,18 @@ import RepoStars from "@components/RepoStars.astro";
 import SpinLoader from "@components/SpinLoader.astro";
 import ArrowUpRight from "@components/icons/ArrowUpRight.astro";
 import GithubIcon from "@components/icons/GithubIcon.astro";
+import LockIcon from "@components/icons/LockIcon.astro";
 
 interface Props {
-    liveUrl?: string;
-    repoUrl?: string;
+    liveUrl?: string | null;
+    repoUrl?: string | null;
     liveLabel: string;
     repositoryLabel: string;
+    privateLabel: string;
 }
 
-const { liveUrl, repoUrl, liveLabel, repositoryLabel } = Astro.props;
+const { liveUrl, repoUrl, liveLabel, repositoryLabel, privateLabel } =
+    Astro.props;
 
 const repoParts = repoUrl?.split("/").slice(-2);
 const repoOwner = repoParts?.[0];
@@ -19,10 +22,13 @@ const repoName = repoParts?.[1];
 
 const actionClass =
     "inline-flex items-center gap-1.5 border border-gray px-3 py-1 font-mono text-sm hover:border-black dark:hover:border-white";
+
+const privateClass =
+    "inline-flex items-center gap-1.5 border border-gray px-3 py-1 font-mono text-sm text-black/50 dark:text-white/50";
 ---
 
 {
-    (liveUrl || repoUrl) && (
+    (liveUrl || repoUrl || repoUrl === null) && (
         <div class="mt-4 flex flex-wrap items-center gap-2">
             {liveUrl && (
                 <a
@@ -45,6 +51,12 @@ const actionClass =
                     <GithubIcon size={14} />
                     {repositoryLabel}
                 </a>
+            )}
+            {repoUrl === null && (
+                <span class={privateClass}>
+                    <LockIcon size={14} />
+                    {privateLabel}
+                </span>
             )}
             {repoOwner && repoName && (
                 <div class="pl-2">

@@ -32,8 +32,8 @@ const projects = defineCollection({
             role: z.string().optional(),
             links: z
                 .object({
-                    repo: z.url().optional(),
-                    url: z.url().optional(),
+                    repo: z.url().nullish(),
+                    url: z.url().nullish(),
                 })
                 .default({}),
             technologies: z.array(reference("technologies")).default([]),

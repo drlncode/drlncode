@@ -10,10 +10,18 @@ interface Props {
     status: string;
     liveLabel: string;
     repositoryLabel: string;
+    privateLabel: string;
 }
 
-const { project, technologies, href, status, liveLabel, repositoryLabel } =
-    Astro.props;
+const {
+    project,
+    technologies,
+    href,
+    status,
+    liveLabel,
+    repositoryLabel,
+    privateLabel,
+} = Astro.props;
 
 const slug = project.id.split("/")[1] ?? "";
 ---
@@ -35,6 +43,7 @@ const slug = project.id.split("/")[1] ?? "";
             repoUrl={project.data.links.repo}
             liveLabel={liveLabel}
             repositoryLabel={repositoryLabel}
+            privateLabel={privateLabel}
         />
     </div>
 </article>
