@@ -44,15 +44,15 @@ const es = {
             heading: "Proyectos",
             live: "Abrir",
             repository: "Repositorio",
+        },
+        project: {
+            title: (name: string) => `Proyecto - ${name} | drlncode`,
+            back: "Volver a proyectos",
             statuses: {
                 "in-progress": "en curso",
                 completed: "terminado",
                 archived: "archivado",
             },
-        },
-        project: {
-            title: (name: string) => `Proyecto - ${name} | drlncode`,
-            back: "Volver a proyectos",
         },
         notFound: {
             title: "404 | drlncode",
@@ -111,15 +111,15 @@ const en: UI = {
             heading: "Projects",
             live: "Open",
             repository: "Repository",
+        },
+        project: {
+            title: (name: string) => `Project - ${name} | drlncode`,
+            back: "Back to projects",
             statuses: {
                 "in-progress": "in progress",
                 completed: "completed",
                 archived: "archived",
             },
-        },
-        project: {
-            title: (name: string) => `Project - ${name} | drlncode`,
-            back: "Back to projects",
         },
         notFound: {
             title: "404 | drlncode",

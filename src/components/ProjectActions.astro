@@ -1,0 +1,58 @@
+---
+import RepoStars from "@components/RepoStars.astro";
+import SpinLoader from "@components/SpinLoader.astro";
+import ArrowUpRight from "@components/icons/ArrowUpRight.astro";
+import GithubIcon from "@components/icons/GithubIcon.astro";
+
+interface Props {
+    liveUrl?: string;
+    repoUrl?: string;
+    liveLabel: string;
+    repositoryLabel: string;
+}
+
+const { liveUrl, repoUrl, liveLabel, repositoryLabel } = Astro.props;
+
+const repoParts = repoUrl?.split("/").slice(-2);
+const repoOwner = repoParts?.[0];
+const repoName = repoParts?.[1];
+
+const actionClass =
+    "inline-flex items-center gap-1.5 border border-gray px-3 py-1 font-mono text-sm hover:border-black dark:hover:border-white";
+---
+
+{
+    (liveUrl || repoUrl) && (
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+            {liveUrl && (
+                <a
+                    class={actionClass}
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {liveLabel}
+                    <ArrowUpRight size={14} />
+                </a>
+            )}
+            {repoUrl && (
+                <a
+                    class={actionClass}
+                    href={repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <GithubIcon size={14} />
+                    {repositoryLabel}
+                </a>
+            )}
+            {repoOwner && repoName && (
+                <div class="pl-2">
+                    <RepoStars owner={repoOwner} repo={repoName} server:defer>
+                        <SpinLoader slot="fallback" />
+                    </RepoStars>
+                </div>
+            )}
+        </div>
+    )
+}

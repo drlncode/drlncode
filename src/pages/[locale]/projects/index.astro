@@ -25,7 +25,7 @@ const projectsWithTechnologies = await Promise.all(
             project,
             technologies: await getEntries(project.data.technologies),
             href: getRelativeLocaleUrl(locale, `/projects/${slug}`),
-            status: t.pages.projects.statuses[project.data.status],
+            status: t.pages.project.statuses[project.data.status],
         };
     }),
 );
@@ -41,7 +41,8 @@ const { Content } = await render(intro);
 
 <RootLayout title={t.pages.projects.title}>
     <section class="py-10">
-        <h1 class="font-mono text-4xl">{t.pages.projects.heading}</h1>
+        <p class="font-mono text-black/50 dark:text-white/50">$ cd /projects</p>
+        <h1 class="mt-3 font-mono text-4xl">{t.pages.projects.heading}</h1>
         <div class="prose prose-lg mt-5 max-w-2xl dark:prose-invert">
             <Content />
         </div>

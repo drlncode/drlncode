@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import TechIcon from "@components/icons/TechIcon.astro";
+
+interface Props {
+    technologies: CollectionEntry<"technologies">[];
+    limit?: number;
+}
+
+const { technologies, limit } = Astro.props;
+const visible = limit ? technologies.slice(0, limit) : technologies;
+const remaining = technologies.length - visible.length;
+---
+
+{
+    visible.length > 0 && (
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-sm text-black/60 dark:text-white/60">
+            {visible.map((technology, index) => (
+                <span class="inline-flex items-center gap-1.5">
+                    {index > 0 && <span aria-hidden="true">·</span>}
+                    <TechIcon name={technology.data.icon} size={18} />
+                    {technology.data.name}
+                </span>
+            ))}
+            {remaining > 0 && (
+                <span class="inline-flex items-center gap-1.5 text-black/40 dark:text-white/40">
+                    <span aria-hidden="true">·</span>+{remaining}
+                </span>
+            )}
+        </p>
+    )
+}
