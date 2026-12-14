@@ -6,7 +6,6 @@ import { ui } from "@i18n/ui";
 import type { Locale } from "@i18n/locales";
 import ProjectActions from "@components/ProjectActions.astro";
 import ProjectTechnologies from "@components/ProjectTechnologies.astro";
-import ArrowNarrowLeft from "@components/icons/ArrowNarrowLeft.astro";
 
 export async function getStaticPaths() {
     const projects = await getCollection("projects");
@@ -86,11 +85,8 @@ const backHref = getRelativeLocaleUrl(locale, "/projects");
             <Content />
         </div>
 
-        <p class="mt-14">
-            <a class="inline-flex items-center gap-1.5" href={backHref}>
-                <ArrowNarrowLeft size={16} />
-                {t.pages.project.back}
-            </a>
+        <p class="mt-14 font-mono text-black/50 dark:text-white/50">
+            <a href={backHref} aria-label={t.pages.project.back}>$ cd ..</a>
         </p>
     </section>
 </RootLayout>
