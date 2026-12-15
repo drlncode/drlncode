@@ -35,6 +35,7 @@ const es = {
         },
         about: {
             title: "Conóceme | drlncode",
+            heading: "Conóceme",
         },
         contact: {
             title: "Contacto | drlncode",
@@ -103,6 +104,7 @@ const en: UI = {
         },
         about: {
             title: "About | drlncode",
+            heading: "About",
         },
         contact: {
             title: "Contact | drlncode",
