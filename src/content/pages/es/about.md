@@ -1,4 +1,4 @@
-Soy Darlin (drlncode), de República Dominicana, y desarrollo aplicaciones web completas. Me encariñé con todo esto del desarrollo de software hace casi 4 años y desde entonces es lo que más me apasiona.
+Soy Darlin (drlncode), de República Dominicana, y desarrollo aplicaciones web completas. Me encariñé con todo esto del desarrollo de software en el 2023 y desde entonces es lo que más me apasiona.
 
 ## Lo que hago
 

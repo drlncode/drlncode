@@ -1,4 +1,4 @@
-I'm Darlin (drlncode), from the Dominican Republic, and I build complete web applications. I got into all this software development stuff almost 4 years ago, and since then it's what I'm most passionate about.
+I'm Darlin (drlncode), from the Dominican Republic, and I build complete web applications. I got into all this software development stuff in 2023, and since then it's what I'm most passionate about.
 
 ## What I do
 
