@@ -1,7 +1,12 @@
 ---
 import RootLayout from "@layouts/RootLayout.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getEntry, render } from "astro:content";
 import { ui } from "@i18n/ui";
 import { locales, type Locale } from "@i18n/locales";
+import LinkedInIcon from "@components/icons/socials/LinkedInIcon.astro";
+import GithubIcon from "@components/icons/socials/GithubIcon.astro";
+import MailIcon from "@components/icons/MailIcon.astro";
 
 export function getStaticPaths() {
     return locales.map((locale) => ({ params: { locale } }));
@@ -9,5 +14,80 @@ export function getStaticPaths() {
 
 const { locale } = Astro.params as { locale: Locale };
 const t = ui[locale];
+const backHref = getRelativeLocaleUrl(locale, "/");
+
+const intro = await getEntry("pages", `${locale}/contact`);
+
+if (!intro) {
+    throw new Error(`Missing pages entry: ${locale}/contact`);
+}
+
+const { Content } = await render(intro);
+
+const email = "darlin.code@gmail.com";
+
+// TODO(contact-form): el formulario de contacto irá debajo de los enlaces.
+// `size` está calibrado por icono: no todos los paths ocupan igual el
+// viewBox (GitHub va a borde completo; LinkedIn y el sobre traen margen
+// interno), así que con el mismo size se verían de distinto tamaño óptico.
+const socials = [
+    {
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/darlin-arias",
+        Icon: LinkedInIcon,
+        size: 23,
+        external: true,
+    },
+    {
+        label: "GitHub",
+        href: "https://github.com/drlncode",
+        Icon: GithubIcon,
+        size: 17,
+        external: true,
+    },
+    {
+        label: email,
+        href: `mailto:${email}`,
+        Icon: MailIcon,
+        size: 22,
+        external: false,
+    },
+];
 ---
-<RootLayout title={t.pages.contact.title} />
+
+<RootLayout title={t.pages.contact.title}>
+    <section class="py-10">
+        <p class="font-mono text-black/50 dark:text-white/50">$ cd /contact &amp;&amp; cat contact.md</p>
+        <h1 class="mt-3 font-mono text-4xl">{t.pages.contact.heading}</h1>
+        <div class="prose prose-lg mt-5 max-w-2xl dark:prose-invert">
+            <Content />
+        </div>
+
+        <ul class="mt-10 space-y-3">
+            {
+                socials.map(({ label, href, Icon, size, external }) => (
+                    <li>
+                        <a
+                            class="inline-flex items-center gap-3 text-lg leading-6"
+                            href={href}
+                            target={external ? "_blank" : undefined}
+                            rel={external ? "noopener noreferrer" : undefined}
+                        >
+                            <span
+                                class="inline-flex h-6 w-6 shrink-0 items-center justify-center [&_svg]:block"
+                                aria-hidden="true"
+                            >
+                                <Icon size={size} />
+                            </span>
+                            <span>{label}</span>
+                        </a>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <p class="mt-14 font-mono text-black/50 dark:text-white/50">
+            <a href={backHref} aria-label={t.pages.notFound.backHome}>$ cd ..</a>
+        </p>
+    </section>
+</RootLayout>

@@ -39,6 +39,7 @@ const es = {
         },
         contact: {
             title: "Contacto | drlncode",
+            heading: "Contacto",
         },
         projects: {
             title: "Proyectos | drlncode",
@@ -108,6 +109,7 @@ const en: UI = {
         },
         contact: {
             title: "Contact | drlncode",
+            heading: "Contact",
         },
         projects: {
             title: "Projects | drlncode",
