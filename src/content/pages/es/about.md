@@ -1,9 +1,9 @@
-Soy Darlin (drlncode), de República Dominicana, y desarrollo aplicaciones web completas. Me encariñé con todo esto del desarrollo de software en el 2023 y desde entonces es lo que más me apasiona.
+Soy Darlin (drlncode), de República Dominicana, y me dedico al desarrollo de aplicaciones. Mi interés por el desarrollo de software comenzó en 2023 y, desde entonces, se ha convertido en una de mis mayores pasiones.
 
 ## Lo que hago
 
-Me encanta hacer mis propios sistemas. Disfruto entender el porqué y el cómo de las cosas; esa es la idea central de todo lo que hago: hacer mis propios sistemas, entender cómo están hechos y por qué funcionan como funcionan. Esa es la parte que más me interesa a la hora de hacer aplicaciones.
+Me gusta construir mis propios sistemas, pero, sobre todo, entenderlos. Disfruto descubrir cómo funcionan las cosas, por qué están construidas de determinada manera y qué hay detrás de cada decisión. Para mí, desarrollar software no consiste simplemente en hacer que algo funcione, sino en comprender lo que estoy construyendo y tener control sobre ello.
 
-Actualmente me enfoco más que nada en aplicaciones web completas, pensadas como sistemas completos de principio a fin: aplicaciones que les resulten útiles tanto a mí como a otros. Ese es mi trabajo principal y donde paso la mayor parte de mi tiempo.
+Actualmente, mi principal enfoque es el desarrollo de aplicaciones web completas. Me interesa construir soluciones de principio a fin, desde su arquitectura y lógica hasta su interfaz, procurando que sean sistemas útiles, tanto para mí como para otras personas. Es el área a la que dedico la mayor parte de mi tiempo y en la que continúo profundizando.
 
-También recientemente comencé a expandir mis horizontes a las aplicaciones móviles con React Native. Se me hace un mercado bastante curioso y, al menos, no tan saturado como el mercado web.
+Recientemente también comencé a explorar el desarrollo de aplicaciones móviles con React Native. Es un entorno que me resulta bastante interesante, especialmente por las posibilidades que ofrece y las oportunidades que presenta fuera del desarrollo web tradicional.
