@@ -16,7 +16,7 @@ export async function sendContactMail(input: ContactInput): Promise<boolean> {
         from: CONTACT_FROM_EMAIL,
         to: [CONTACT_TO_EMAIL],
         replyTo: input.email,
-        subject: `[Web] ${input.subject}`,
+        subject: `[Portfolio mail] ${input.subject}`,
         text: [
             `Nombre: ${input.name}`,
             `Correo: ${input.email}`,
