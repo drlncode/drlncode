@@ -40,6 +40,19 @@ const es = {
         contact: {
             title: "Contacto | drlncode",
             heading: "Contacto",
+            form: {
+                title: "Escríbeme",
+                name: "Nombre",
+                email: "Correo",
+                subject: "Asunto",
+                message: "Mensaje",
+                submit: "Enviar mensaje",
+                sending: "Enviando…",
+                success: "Mensaje enviado. Gracias por escribirme; te responderé pronto.",
+                invalid: "Revisa los campos e inténtalo de nuevo.",
+                verification: "La verificación anti-bot falló. Inténtalo de nuevo.",
+                error: "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente a mi correo.",
+            },
         },
         projects: {
             title: "Proyectos | drlncode",
@@ -110,6 +123,19 @@ const en: UI = {
         contact: {
             title: "Contact | drlncode",
             heading: "Contact",
+            form: {
+                title: "Write to me",
+                name: "Name",
+                email: "Email",
+                subject: "Subject",
+                message: "Message",
+                submit: "Send message",
+                sending: "Sending…",
+                success: "Message sent. Thanks for writing to me; I'll get back to you soon.",
+                invalid: "Please check the fields and try again.",
+                verification: "The anti-bot verification failed. Please try again.",
+                error: "Your message couldn't be sent. Please try again later or email me directly.",
+            },
         },
         projects: {
             title: "Projects | drlncode",
