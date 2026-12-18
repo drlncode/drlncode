@@ -3,6 +3,7 @@ import "@styles/tailwind.css";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import ThemeScript from "@components/ThemeScript.astro";
+import Analytics from "@vercel/analytics/astro";
 import { defaultLocale, type Locale } from "@i18n/locales";
 
 interface Props {
@@ -42,6 +43,7 @@ const ogLocale = locale === "es" ? "es_ES" : "en_US";
         <meta name="twitter:description" content={description} />
         <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
         <title>{title}</title>
+        <Analytics />
     </head>
     <body class="bg-white text-black dark:bg-black dark:text-white">
         <div class='flex min-h-dvh w-full max-w-220 mx-auto flex-col mobile:px-6.5'>
