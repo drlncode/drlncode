@@ -8,6 +8,7 @@
             "@i18n/*": ["./src/i18n/*"],
             "@layouts/*": ["./src/layouts/*"],
             "@pages/*": ["./src/pages/*"],
+            "@server/*": ["./src/server/*"],
             "@styles/*": ["./src/styles/*"]
         }
     },
