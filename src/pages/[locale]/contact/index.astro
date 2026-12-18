@@ -7,6 +7,7 @@ import { locales, type Locale } from "@i18n/locales";
 import LinkedInIcon from "@components/icons/socials/LinkedInIcon.astro";
 import GithubIcon from "@components/icons/socials/GithubIcon.astro";
 import MailIcon from "@components/icons/MailIcon.astro";
+import ContactForm from "@components/ContactForm.astro";
 
 export function getStaticPaths() {
     return locales.map((locale) => ({ params: { locale } }));
@@ -26,10 +27,6 @@ const { Content } = await render(intro);
 
 const email = "darlin.code@gmail.com";
 
-// TODO(contact-form): el formulario de contacto irá debajo de los enlaces.
-// `size` está calibrado por icono: no todos los paths ocupan igual el
-// viewBox (GitHub va a borde completo; LinkedIn y el sobre traen margen
-// interno), así que con el mismo size se verían de distinto tamaño óptico.
 const socials = [
     {
         label: "LinkedIn",
@@ -68,7 +65,7 @@ const socials = [
                 socials.map(({ label, href, Icon, size, external }) => (
                     <li>
                         <a
-                            class="inline-flex items-center gap-3 text-lg leading-6"
+                            class="inline-flex items-center gap-3 font-mono text-lg leading-6"
                             href={href}
                             target={external ? "_blank" : undefined}
                             rel={external ? "noopener noreferrer" : undefined}
@@ -85,6 +82,8 @@ const socials = [
                 ))
             }
         </ul>
+
+        <ContactForm locale={locale} />
 
         <p class="mt-14 font-mono text-black/50 dark:text-white/50">
             <a href={backHref} aria-label={t.pages.notFound.backHome}>$ cd ..</a>

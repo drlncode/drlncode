@@ -41,7 +41,7 @@ const es = {
             title: "Contacto | drlncode",
             heading: "Contacto",
             form: {
-                title: "Escríbeme",
+                title: "…o escríbeme",
                 name: "Nombre",
                 email: "Correo",
                 subject: "Asunto",
@@ -52,6 +52,12 @@ const es = {
                 invalid: "Revisa los campos e inténtalo de nuevo.",
                 verification: "La verificación anti-bot falló. Inténtalo de nuevo.",
                 error: "No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente a mi correo.",
+                errors: {
+                    name: "Escribe tu nombre (entre 2 y 100 caracteres).",
+                    email: "Ingresa un correo válido.",
+                    subject: "Escribe un asunto (entre 3 y 150 caracteres).",
+                    message: "Escribe un mensaje de al menos 10 caracteres.",
+                },
             },
         },
         projects: {
@@ -124,7 +130,7 @@ const en: UI = {
             title: "Contact | drlncode",
             heading: "Contact",
             form: {
-                title: "Write to me",
+                title: "…or write to me",
                 name: "Name",
                 email: "Email",
                 subject: "Subject",
@@ -135,6 +141,12 @@ const en: UI = {
                 invalid: "Please check the fields and try again.",
                 verification: "The anti-bot verification failed. Please try again.",
                 error: "Your message couldn't be sent. Please try again later or email me directly.",
+                errors: {
+                    name: "Write your name (between 2 and 100 characters).",
+                    email: "Enter a valid email address.",
+                    subject: "Write a subject (between 3 and 150 characters).",
+                    message: "Write a message of at least 10 characters.",
+                },
             },
         },
         projects: {
