@@ -42,10 +42,14 @@ const es = {
         },
         about: {
             title: "Conóceme | drlncode",
+            description:
+                "Conoce a Darlin (drlncode): cómo entró al desarrollo de software en 2023, qué construye hoy y por qué busca entender cada sistema que crea.",
             heading: "Conóceme",
         },
         contact: {
             title: "Contacto | drlncode",
+            description:
+                "Contacta a drlncode por LinkedIn, GitHub o correo, o envíale un mensaje con el formulario de su página de contacto.",
             heading: "Contacto",
             form: {
                 title: "…o escríbeme",
@@ -69,6 +73,8 @@ const es = {
         },
         projects: {
             title: "Proyectos | drlncode",
+            description:
+                "Proyectos de drlncode: aplicaciones web reales con React, TypeScript y Socket.IO. Abre cualquiera para ver sus detalles y tecnologías.",
             heading: "Proyectos",
             live: "Abrir",
             repository: "Repositorio",
@@ -138,10 +144,14 @@ const en: UI = {
         },
         about: {
             title: "About | drlncode",
+            description:
+                "Meet Darlin (drlncode): how he got into software development in 2023, what he builds today and why he aims to understand every system he creates.",
             heading: "About",
         },
         contact: {
             title: "Contact | drlncode",
+            description:
+                "Contact drlncode through LinkedIn, GitHub or email, or send him a message with the form on his contact page.",
             heading: "Contact",
             form: {
                 title: "…or write to me",
@@ -165,6 +175,8 @@ const en: UI = {
         },
         projects: {
             title: "Projects | drlncode",
+            description:
+                "drlncode's projects: real web applications built with React, TypeScript and Socket.IO. Open any of them to see its details and technologies.",
             heading: "Projects",
             live: "Open",
             repository: "Repository",
