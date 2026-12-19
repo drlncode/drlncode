@@ -33,7 +33,7 @@ const es = {
         home: {
             title: "Portafolio | drlncode",
             description:
-                "Portafolio de Darlin (drlncode), desarrollador de aplicaciones de República Dominicana. Desarrollo web completo, de la arquitectura a la interfaz.",
+                "Soy Darlin (drlncode), desarrollador de aplicaciones de República Dominicana. Este es mi portafolio personal.",
             intro:
                 "Soy Darlin (drlncode), de República Dominicana. Me dedico al desarrollo de aplicaciones web y de los servicios que las hacen funcionar.",
             readMore: "Leer más",
@@ -43,13 +43,13 @@ const es = {
         about: {
             title: "Conóceme | drlncode",
             description:
-                "Conoce a Darlin (drlncode): cómo entró al desarrollo de software en 2023, qué construye hoy y por qué busca entender cada sistema que crea.",
+                "Soy Darlin (drlncode). En esta página cuento cómo empecé en el desarrollo de aplicaciones y en qué trabajo hoy.",
             heading: "Conóceme",
         },
         contact: {
             title: "Contacto | drlncode",
             description:
-                "Contacta a drlncode por LinkedIn, GitHub o correo, o envíale un mensaje con el formulario de su página de contacto.",
+                "Aquí tienes mis canales de contacto: LinkedIn, GitHub y correo. También puedes escribirme con el formulario de esta página.",
             heading: "Contacto",
             form: {
                 title: "…o escríbeme",
@@ -74,7 +74,7 @@ const es = {
         projects: {
             title: "Proyectos | drlncode",
             description:
-                "Proyectos de drlncode: aplicaciones web reales con React, TypeScript y Socket.IO. Abre cualquiera para ver sus detalles y tecnologías.",
+                "Aquí tienes mis proyectos: aplicaciones web reales. Abre cualquiera para ver sus detalles y tecnologías.",
             heading: "Proyectos",
             live: "Abrir",
             repository: "Repositorio",
@@ -135,7 +135,7 @@ const en: UI = {
         home: {
             title: "Portfolio | drlncode",
             description:
-                "Portfolio of Darlin (drlncode), application developer from the Dominican Republic. Full web development, from architecture to interface.",
+                "I'm Darlin (drlncode), an application developer from the Dominican Republic. This is my personal portfolio.",
             intro:
                 "I'm Darlin (drlncode), from the Dominican Republic. I work in web application development and in the services that make those applications work.",
             readMore: "Read more",
@@ -145,13 +145,13 @@ const en: UI = {
         about: {
             title: "About | drlncode",
             description:
-                "Meet Darlin (drlncode): how he got into software development in 2023, what he builds today and why he aims to understand every system he creates.",
+                "I'm Darlin (drlncode). On this page, I talk about how I got into application development and what I work on today.",
             heading: "About",
         },
         contact: {
             title: "Contact | drlncode",
             description:
-                "Contact drlncode through LinkedIn, GitHub or email, or send him a message with the form on his contact page.",
+                "Here are my contact channels: LinkedIn, GitHub, and email. You can also reach me with the form on this page.",
             heading: "Contact",
             form: {
                 title: "…or write to me",
@@ -176,7 +176,7 @@ const en: UI = {
         projects: {
             title: "Projects | drlncode",
             description:
-                "drlncode's projects: real web applications built with React, TypeScript and Socket.IO. Open any of them to see its details and technologies.",
+                "Here are my projects: real web applications. Open any of them to see its details and technologies.",
             heading: "Projects",
             live: "Open",
             repository: "Repository",
