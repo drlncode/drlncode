@@ -32,6 +32,13 @@ const es = {
     pages: {
         home: {
             title: "Portafolio | drlncode",
+            description:
+                "Portafolio de Darlin (drlncode), desarrollador de aplicaciones de República Dominicana. Desarrollo web completo, de la arquitectura a la interfaz.",
+            intro:
+                "Soy Darlin (drlncode), de República Dominicana. Me dedico al desarrollo de aplicaciones web y de los servicios que las hacen funcionar.",
+            readMore: "Leer más",
+            featuredTitle: "Proyectos seleccionados",
+            viewAllProjects: "Ver todos los proyectos",
         },
         about: {
             title: "Conóceme | drlncode",
@@ -121,6 +128,13 @@ const en: UI = {
     pages: {
         home: {
             title: "Portfolio | drlncode",
+            description:
+                "Portfolio of Darlin (drlncode), application developer from the Dominican Republic. Full web development, from architecture to interface.",
+            intro:
+                "I'm Darlin (drlncode), from the Dominican Republic. I work in web application development and in the services that make those applications work.",
+            readMore: "Read more",
+            featuredTitle: "Selected projects",
+            viewAllProjects: "View all projects",
         },
         about: {
             title: "About | drlncode",

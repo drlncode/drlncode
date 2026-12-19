@@ -1,8 +1,13 @@
 ---
 import RootLayout from "@layouts/RootLayout.astro";
-import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { getCollection, getEntries } from "astro:content";
 import { ui } from "@i18n/ui";
 import { locales, type Locale } from "@i18n/locales";
+import ArrowNarrowRightIcon from "@components/icons/ArrowNarrowRightIcon.astro";
+import TechIcon from "@components/icons/TechIcon.astro";
+import RepoStars from "@components/RepoStars.astro";
+import SpinLoader from "@components/SpinLoader.astro";
 
 export function getStaticPaths() {
     return locales.map((locale) => ({ params: { locale } }));
@@ -15,6 +20,87 @@ const projects = await getCollection("projects", ({ id }) =>
     id.startsWith(`${locale}/`),
 );
 const featured = projects.filter((project) => project.data.featured);
+const featuredWithTechnologies = await Promise.all(
+    featured.map(async (project) => {
+        const slug = project.id.split("/")[1] ?? "";
+        const repoParts = project.data.links.repo?.split("/").slice(-2);
+
+        return {
+            project,
+            slug,
+            href: getRelativeLocaleUrl(locale, `/projects/${slug}`),
+            technologies: await getEntries(project.data.technologies),
+            repoOwner: repoParts?.[0],
+            repoName: repoParts?.[1],
+        };
+    }),
+);
+const aboutHref = getRelativeLocaleUrl(locale, "/about");
+const projectsHref = getRelativeLocaleUrl(locale, "/projects");
 ---
 
-<RootLayout title={t.pages.home.title} />
+<RootLayout title={t.pages.home.title} description={t.pages.home.description}>
+    <section class="py-10">
+        <p class="font-mono text-black/50 dark:text-white/50 select-none">$ whoami</p>
+        <h1 class="mt-3 font-mono text-4xl">
+            drlncode<span class="text-black/50 dark:text-white/50">[.dev]</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg text-gray-700 dark:text-gray-300">
+            {t.pages.home.intro}
+        </p>
+        <p class="mt-5">
+            <a class="inline-flex items-center gap-1.5 font-mono" href={aboutHref}>
+                {t.pages.home.readMore}
+                <ArrowNarrowRightIcon size={20} />
+            </a>
+        </p>
+
+        <div class="mt-14">
+            <p class="font-mono text-black/50 dark:text-white/50 select-none">
+                $ ls /projects --featured
+            </p>
+            <h2 class="mt-3 font-mono text-2xl">{t.pages.home.featuredTitle}</h2>
+
+            <div class="mt-8 space-y-10">
+                {
+                    featuredWithTechnologies.map(
+                        ({ project, slug, href, technologies, repoOwner, repoName }) => (
+                            <article>
+                                <h3 class="flex items-baseline gap-2 font-mono text-xl">
+                                    <a href={href}>{slug}/</a>
+                                    {repoOwner && repoName && (
+                                        <span class="-mt-1 inline-flex">
+                                            <RepoStars owner={repoOwner} repo={repoName} server:defer>
+                                                <SpinLoader slot="fallback" />
+                                            </RepoStars>
+                                        </span>
+                                    )}
+                                </h3>
+                                <p class="mt-2 line-clamp-2 max-w-2xl text-gray-700 dark:text-gray-300">
+                                    {project.data.description}
+                                </p>
+                                <div class="mt-2 flex flex-wrap items-center gap-4">
+                                    {technologies.map((technology) => (
+                                        <span title={technology.data.name}>
+                                            <TechIcon name={technology.data.icon} size={20} />
+                                        </span>
+                                    ))}
+                                </div>
+                            </article>
+                        ),
+                    )
+                }
+            </div>
+
+            <p class="mt-5">
+                <a
+                    class="inline-flex items-center gap-1.5 font-mono"
+                    href={projectsHref}
+                >
+                    {t.pages.home.viewAllProjects}
+                    <ArrowNarrowRightIcon size={20} />
+                </a>
+            </p>
+        </div>
+    </section>
+</RootLayout>
