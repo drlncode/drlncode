@@ -31,35 +31,38 @@ const options = [
 </div>
 
 <script>
-    const buttons =
-        document.querySelectorAll<HTMLButtonElement>("[data-theme-value]");
+    function initThemeToggler(): void {
+        const buttons =
+            document.querySelectorAll<HTMLButtonElement>("[data-theme-value]");
 
-    function syncActiveButton(): void {
-        const mode = document.documentElement.dataset.themeMode ?? "system";
+        function syncActiveButton(): void {
+            const mode = document.documentElement.dataset.themeMode ?? "system";
+
+            buttons.forEach((button) => {
+                button.setAttribute(
+                    "aria-pressed",
+                    String(button.dataset.themeValue === mode),
+                );
+            });
+        }
 
         buttons.forEach((button) => {
-            button.setAttribute(
-                "aria-pressed",
-                String(button.dataset.themeValue === mode),
-            );
+            button.addEventListener("click", () => {
+                const value = button.dataset.themeValue;
+
+                if (value === "system") {
+                    localStorage.removeItem("theme");
+                } else if (value) {
+                    localStorage.setItem("theme", value);
+                }
+
+                window.applyTheme?.();
+                syncActiveButton();
+            });
         });
+
+        syncActiveButton();
     }
 
-    buttons.forEach((button) => {
-        button.addEventListener("click", () => {
-            const value = button.dataset.themeValue;
-
-            if (value === "system") {
-                localStorage.removeItem("theme");
-            } else if (value) {
-                localStorage.setItem("theme", value);
-            }
-
-            window.applyTheme?.();
-            syncActiveButton();
-        });
-    });
-
-    syncActiveButton();
-    document.addEventListener("astro:after-swap", syncActiveButton);
+    document.addEventListener("astro:page-load", initThemeToggler);
 </script>

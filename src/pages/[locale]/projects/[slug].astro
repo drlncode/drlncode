@@ -39,7 +39,7 @@ const backHref = getRelativeLocaleUrl(locale, "/projects");
         <h1
             class="mt-3 flex flex-wrap items-baseline gap-x-3 font-mono text-4xl"
         >
-            {slug}/
+            <span transition:name={`project-${slug}`} transition:animate="initial">{slug}/</span>
             <span class="ml-auto text-sm text-black/50 dark:text-white/50">
                 {status}
             </span>

@@ -75,54 +75,70 @@ const navLinks = [
 </div>
 
 <script>
-    const button =
-        document.querySelector<HTMLButtonElement>("[data-mobile-menu-button]")!;
-    const menu = document.querySelector<HTMLElement>("[data-mobile-menu]")!;
-    const openIcon = document.querySelector<HTMLElement>("[data-menu-icon-open]");
-    const closeIcon = document.querySelector<HTMLElement>("[data-menu-icon-close]");
-    const links =
-        document.querySelectorAll<HTMLAnchorElement>("[data-mobile-menu-link]");
+    function setMenuOpen(open: boolean): void {
+        const button =
+            document.querySelector<HTMLButtonElement>("[data-mobile-menu-button]");
+        const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+        const openIcon = document.querySelector<HTMLElement>("[data-menu-icon-open]");
+        const closeIcon = document.querySelector<HTMLElement>("[data-menu-icon-close]");
+        const links =
+            document.querySelectorAll<HTMLAnchorElement>("[data-mobile-menu-link]");
 
-    if (button && menu) {
-        function setMenuOpen(open: boolean): void {
-            menu.hidden = !open;
-            button.setAttribute("aria-expanded", String(open));
-            button.setAttribute(
-                "aria-label",
-                (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
-            );
-            if (openIcon) openIcon.hidden = open;
-            if (closeIcon) closeIcon.hidden = !open;
+        if (!button || !menu) return;
 
-            document.documentElement.classList.toggle("overflow-hidden", open);
+        menu.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+        button.setAttribute(
+            "aria-label",
+            (open ? button.dataset.closeLabel : button.dataset.openLabel) ?? "",
+        );
+        if (openIcon) openIcon.hidden = open;
+        if (closeIcon) closeIcon.hidden = !open;
 
-            if (open) {
-                links[0]?.focus();
-            } else if (menu.contains(document.activeElement)) {
-                button.focus();
-            }
+        document.documentElement.classList.toggle("overflow-hidden", open);
+
+        if (open) {
+            links[0]?.focus();
+        } else if (menu.contains(document.activeElement)) {
+            button.focus();
         }
+    }
+
+    function initHeader(): void {
+        const button =
+            document.querySelector<HTMLButtonElement>("[data-mobile-menu-button]");
+        const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+        if (!button || !menu) return;
 
         button.addEventListener("click", () => {
             setMenuOpen(menu.hidden as boolean);
         });
 
-        links.forEach((link) => {
-            link.addEventListener("click", () => setMenuOpen(false));
-        });
+        document
+            .querySelectorAll<HTMLAnchorElement>("[data-mobile-menu-link]")
+            .forEach((link) => {
+                link.addEventListener("click", () => setMenuOpen(false));
+            });
+    }
 
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && !menu.hidden) {
+    document.addEventListener("astro:page-load", initHeader);
+
+    document.addEventListener("keydown", (event) => {
+        const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+        if (event.key === "Escape" && menu && !menu.hidden) {
+            setMenuOpen(false);
+        }
+    });
+
+    window
+        .matchMedia("(width > 960px)")
+        .addEventListener("change", (event) => {
+            const menu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+            if (event.matches && menu && !menu.hidden) {
                 setMenuOpen(false);
             }
         });
-
-        window
-            .matchMedia("(width > 960px)")
-            .addEventListener("change", (event) => {
-                if (event.matches && !menu.hidden) {
-                    setMenuOpen(false);
-                }
-            });
-    }
 </script>

@@ -36,12 +36,16 @@ const restPath = rest ? `/${rest}` : "/";
 </div>
 
 <script>
-    document.querySelectorAll<HTMLAnchorElement>("[data-set-locale]").forEach((link) => {
-        link.addEventListener("click", () => {
-            const locale = link.dataset.setLocale;
-            document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 180}; SameSite=Lax`;
+    function initLanguageToggler(): void {
+        document.querySelectorAll<HTMLAnchorElement>("[data-set-locale]").forEach((link) => {
+            link.addEventListener("click", () => {
+                const locale = link.dataset.setLocale;
+                document.cookie = `locale=${locale}; path=/; max-age=${60 * 60 * 24 * 180}; SameSite=Lax`;
+            });
         });
-    });
+    }
+
+    document.addEventListener("astro:page-load", initLanguageToggler);
 </script>
 
 <style>

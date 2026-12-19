@@ -132,103 +132,142 @@ const errorClass = "mt-1.5 hidden text-sm text-red-600 dark:text-red-400";
         <p class="mt-6 text-sm text-black/50 dark:text-white/50">{t.error}</p>
     </noscript>
 
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer data-astro-rerun></script>
 
-    <script define:vars={{ texts: t }}>
-        const fields = ["name", "email", "subject", "message"];
+    <script define:vars={{ texts: t, turnstileSiteKey: TURNSTILE_SITE_KEY }}>
+        function initContactForm() {
+            const fields = ["name", "email", "subject", "message"];
 
-        const form = document.querySelector("#contact-form");
-        const button = document.querySelector("#contact-submit");
-        const status = document.querySelector("#contact-status");
-        const statusText = document.querySelector("#contact-status-text");
-        const statusIcon = document.querySelector("#contact-status-icon");
+            const form = document.querySelector("#contact-form");
+            const button = document.querySelector("#contact-submit");
+            const status = document.querySelector("#contact-status");
+            const statusText = document.querySelector("#contact-status-text");
+            const statusIcon = document.querySelector("#contact-status-icon");
+            const turnstileContainer = document.querySelector(".cf-turnstile");
 
-        function showStatus(message, isError = false) {
-            if (!status || !statusText) return;
-            statusText.textContent = message;
-            status.classList.toggle("hidden", !message);
-            status.classList.toggle("flex", !!message);
-            status.classList.toggle("text-red-600", isError);
-            status.classList.toggle("dark:text-red-400", isError);
-            statusIcon?.classList.toggle("hidden", isError || !message);
-        }
+            if (
+                turnstileContainer &&
+                turnstileSiteKey &&
+                turnstileContainer.childNodes.length === 0
+            ) {
+                try {
+                    window.turnstile?.render(turnstileContainer, {
+                        sitekey: turnstileSiteKey,
+                        action: "contact",
+                        callback: (token) => {
+                            let tokenInput = document.querySelector(
+                                'input[name="cf-turnstile-response"]',
+                            );
 
-        function setFieldError(field, message) {
-            const errorEl = document.getElementById(`error-${field}`);
-            const input = document.getElementById(`contact-${field}`);
-            if (errorEl) {
-                errorEl.textContent = message ?? "";
-                errorEl.classList.toggle("hidden", !message);
-            }
-            if (input) {
-                if (message) {
-                    input.setAttribute("aria-invalid", "true");
-                    input.setAttribute("aria-describedby", `error-${field}`);
-                } else {
-                    input.removeAttribute("aria-invalid");
-                    input.removeAttribute("aria-describedby");
+                            if (!tokenInput) {
+                                tokenInput = document.createElement("input");
+                                tokenInput.type = "hidden";
+                                tokenInput.name = "cf-turnstile-response";
+                                form?.append(tokenInput);
+                            }
+
+                            tokenInput.value = token;
+                        },
+                    });
+                } catch {
+                    // Implicit rendering may still populate the widget.
                 }
             }
-        }
 
-        document.querySelectorAll("[data-contact-field]").forEach((input) => {
-            input.addEventListener("input", () => {
-                setFieldError(input.dataset.contactField, null);
-            });
-        });
-
-        form?.addEventListener("submit", async (event) => {
-            event.preventDefault();
-
-            let succeeded = false;
-            const originalLabel = button?.textContent ?? "";
-            if (button) {
-                button.disabled = true;
-                button.textContent = texts.sending;
+            function showStatus(message, isError = false) {
+                if (!status || !statusText) return;
+                statusText.textContent = message;
+                status.classList.toggle("hidden", !message);
+                status.classList.toggle("flex", !!message);
+                status.classList.toggle("text-red-600", isError);
+                status.classList.toggle("dark:text-red-400", isError);
+                statusIcon?.classList.toggle("hidden", isError || !message);
             }
-            showStatus("");
-            fields.forEach((field) => setFieldError(field, null));
 
-            try {
-                const response = await fetch("/api/contact", {
-                    method: "POST",
-                    body: new FormData(form),
-                    headers: { Accept: "application/json" },
+            function setFieldError(field, message) {
+                const errorEl = document.getElementById(`error-${field}`);
+                const input = document.getElementById(`contact-${field}`);
+                if (errorEl) {
+                    errorEl.textContent = message ?? "";
+                    errorEl.classList.toggle("hidden", !message);
+                }
+                if (input) {
+                    if (message) {
+                        input.setAttribute("aria-invalid", "true");
+                        input.setAttribute("aria-describedby", `error-${field}`);
+                    } else {
+                        input.removeAttribute("aria-invalid");
+                        input.removeAttribute("aria-describedby");
+                    }
+                }
+            }
+
+            document.querySelectorAll("[data-contact-field]").forEach((input) => {
+                input.addEventListener("input", () => {
+                    setFieldError(input.dataset.contactField, null);
                 });
-                const data = await response.json().catch(() => null);
+            });
 
-                if (!response.ok || !data?.success) {
-                    if (data?.errors) {
-                        for (const field of fields) {
-                            if (data.errors[field]?.length) {
-                                setFieldError(field, texts.errors[field]);
+            form?.addEventListener("submit", async (event) => {
+                event.preventDefault();
+
+                let succeeded = false;
+                const originalLabel = button?.textContent ?? "";
+                if (button) {
+                    button.disabled = true;
+                    button.textContent = texts.sending;
+                }
+                showStatus("");
+                fields.forEach((field) => setFieldError(field, null));
+
+                try {
+                    const response = await fetch("/api/contact", {
+                        method: "POST",
+                        body: new FormData(form),
+                        headers: { Accept: "application/json" },
+                    });
+                    const data = await response.json().catch(() => null);
+
+                    if (!response.ok || !data?.success) {
+                        if (data?.errors) {
+                            for (const field of fields) {
+                                if (data.errors[field]?.length) {
+                                    setFieldError(field, texts.errors[field]);
+                                }
                             }
                         }
+                        showStatus(
+                            data?.code === "verification_failed"
+                                ? texts.verification
+                                : data?.code === "invalid"
+                                  ? texts.invalid
+                                  : texts.error,
+                            true,
+                        );
+                        return;
                     }
-                    showStatus(
-                        data?.code === "verification_failed"
-                            ? texts.verification
-                            : data?.code === "invalid"
-                              ? texts.invalid
-                              : texts.error,
-                        true,
-                    );
-                    return;
-                }
 
-                succeeded = true;
-                form.reset();
-                form.classList.add("hidden");
-                showStatus(texts.success);
-            } catch {
-                showStatus(texts.error, true);
-            } finally {
-                if (button) {
-                    button.disabled = false;
-                    button.textContent = originalLabel;
+                    succeeded = true;
+                    form.reset();
+                    form.classList.add("hidden");
+                    showStatus(texts.success);
+                } catch {
+                    showStatus(texts.error, true);
+                } finally {
+                    if (button) {
+                        button.disabled = false;
+                        button.textContent = originalLabel;
+                    }
+                    if (
+                        !succeeded &&
+                        document.querySelector(".cf-turnstile")?.childNodes.length
+                    ) {
+                        window.turnstile?.reset();
+                    }
                 }
-                if (!succeeded) window.turnstile?.reset();
-            }
-        });
+            });
+        }
+
+        document.addEventListener("astro:page-load", initContactForm);
     </script>
 </section>

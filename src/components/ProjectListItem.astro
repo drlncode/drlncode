@@ -28,7 +28,7 @@ const slug = project.id.split("/")[1] ?? "";
 
 <article>
     <h2 class="flex flex-wrap items-baseline gap-x-3 font-mono text-2xl">
-        <a href={href}>{slug}/</a>
+        <a href={href} transition:name={`project-${slug}`} transition:animate="initial">{slug}/</a>
         <span class="ml-auto text-sm text-black/50 dark:text-white/50">
             {status}
         </span>
